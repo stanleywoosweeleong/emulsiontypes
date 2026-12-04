@@ -50,7 +50,7 @@ nav button.on{color:var(--water)}
 .chip.on{background:var(--water-soft);color:var(--water);border-color:var(--water);font-weight:600}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
 .card>button.head{width:100%;background:none;border:0;text-align:left;padding:12px 12px;display:flex;align-items:center;gap:12px}
-.head .jar{flex:0 0 46px}
+.head .jar{flex:0 0 50px;display:flex}
 .head .t{flex:1;min-width:0}
 .head .code{font-weight:800;font-size:1.267rem;letter-spacing:.4px}
 .head .code em{font-style:normal;font-weight:600;font-size:0.9rem;color:var(--soft);margin-left:8px}
@@ -747,7 +747,7 @@ function jar(type,size){
 const JAR3 = {zh:['溶液','乳液','悬浮液'],en:['Solution','Emulsion','Suspension'],ms:['Larutan','Emulsi','Ampaian']};
 
 /* ---------- text size ---------- */
-const APP_VER='v73';
+const APP_VER='v74';
 const SPRAYER_ORDER=[3,0,1,2];
 const SIZES=[18,20,22]; const SIZE_LABEL=['Aa','Aa+','Aa++'];
 function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }
@@ -796,7 +796,7 @@ function renderLib(){
   const card=(f)=>`
   <div class="card ${(exact&&exact.c===f.c)||wasOpen.has('card-'+f.c)?'open':''}" id="card-${f.c}">
     <button class="head" onclick="this.parentElement.classList.toggle('open')">
-      <span class="jar">${jar(f.dilute)}</span>
+      <span class="jar">${headIcon(f.c)||jar(f.dilute)}</span>
       <span class="t"><div class="code">${f.c}<em>${f.n[lang]}</em></div><div class="sub">${f.state[lang]}</div></span>
       <span class="chev">›</span>
     </button>

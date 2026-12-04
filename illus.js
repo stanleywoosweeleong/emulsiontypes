@@ -333,5 +333,27 @@ function renderHeroes(){ document.querySelectorAll('[data-hero]').forEach(el=>{ 
 const GRP_ICON={emu:'EW',sus:'SC',cap:'CS',sol:'SL',ulv:'UL',dry:'GR'};
 function grpIcon(g){ const c=GRP_ICON[g]; return c?microThumb(c,26):''; }
 
-Object.assign(window,{microHTML,microThumb,stepIcon,bottleIcon,sprayerIcon,decorateSprayers,sciFigure,renderHeroes,grpIcon});
+/* ---------- card header icons: packaging + contents badge ---------- */
+const PACK={EC:'bottle',EW:'bottle',ME:'bottle',SC:'bottle',SE:'bottle',OD:'bottle',CS:'bottle',ZC:'bottle',ZW:'bottle',ZE:'bottle',EO:'bottle',DC:'bottle',SL:'bottle',
+  ES:'seedbottle',OL:'can',OF:'can',UL:'can',WP:'sachet',SP:'sachet',EP:'sachet',DP:'sachet',WG:'tub',SG:'tub',EG:'tub',GR:'sack'};
+const FILL={EC:C.solvent,EW:C.milk,ME:'#f3ead2',SC:'#dcdcd4',SE:'#e4dccb',OD:C.oilBg,CS:C.waterBg,ZC:'#dde3e1',ZW:'#e6ecea',ZE:'#e2e3dc',EO:C.oilBg,DC:'#f4ecd8',SL:'#cfe7ee',ES:'#e9b3c6',OL:C.oilBg,OF:'#efd59a',UL:'#f3d88c',
+  WP:'#e2ddd0',SP:'#e6eef0',EP:'#eae4d2',DP:'#e2ddd0',WG:C.gran,SG:'#cfe0e4',EG:'#ecdcb2',GR:'#c9b48f'};
+function packSVG(kind,fill,code){
+  const lbl=`<rect x="11" y="27" width="20" height="9" rx="1.5" fill="#fff" opacity=".9"/><path d="M14 31.5 H28" stroke="${C.water}" stroke-width="1.6"/>`;
+  if(kind==='bottle'||kind==='seedbottle') return `<rect x="15" y="4" width="12" height="6" rx="1.5" fill="${C.water}"/><path d="M16 10 H26 V13 Q35 15 35 23 V46 a4 4 0 0 1 -4 4 H11 a4 4 0 0 1 -4 -4 V23 Q7 15 16 13Z" fill="#fff" stroke="${C.line}" stroke-width="2"/><path d="M8.5 22 H33.5 V46 a3 3 0 0 1 -3 3 H11.5 a3 3 0 0 1 -3 -3Z" fill="${fill}"/>`+lbl+
+    (kind==='seedbottle'?[[6,51],[14,53],[22,52]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="2.6" fill="#c2577a" stroke="#8e3556" stroke-width=".8"/>`).join(''):'');
+  if(kind==='can') return `<path d="M26 8 L34 2 L36 5 L29 10Z" fill="${C.ink}"/><path d="M8 12 H28 L32 16 V48 a3 3 0 0 1 -3 3 H11 a3 3 0 0 1 -3 -3Z" fill="${fill}" stroke="${C.oilLine}" stroke-width="2"/><rect x="12" y="8" width="10" height="5" rx="1.5" fill="${C.oilLine}"/><path d="M10 20 H30" stroke="${C.oilLine}" stroke-width="1" opacity=".6"/>`+lbl;
+  if(kind==='sachet') return `<path d="M7 9 l3 -3 3 3 3 -3 3 3 3 -3 3 3 3 -3 3 3 3 -3 V48 a3 3 0 0 1 -3 3 H10 a3 3 0 0 1 -3 -3Z" fill="#dfe7e5" stroke="${C.line}" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="22" height="34" rx="3" fill="${fill}"/><path d="M12 18 L18 44" stroke="#fff" stroke-width="2" opacity=".5"/>`+lbl;
+  if(kind==='tub') return `<rect x="5" y="10" width="32" height="7" rx="2" fill="${C.water}"/><path d="M7 17 H35 L32 50 H10Z" fill="#fff" stroke="${C.line}" stroke-width="2"/><path d="M9 24 H33 L31 48 H11Z" fill="${fill}"/>`+[[15,40],[22,44],[28,39],[19,34]].map(([x,y],i)=>P.gran(x,y,3,rng(code+i))).join('')+`<rect x="11" y="21" width="20" height="8" rx="1.5" fill="#fff" opacity=".9"/><path d="M14 25 H28" stroke="${C.water}" stroke-width="1.6"/>`;
+  if(kind==='sack') return `<path d="M9 8 Q21 4 33 8 L31 14 Q38 30 35 46 a4 4 0 0 1 -4 4 H11 a4 4 0 0 1 -4 -4 Q4 30 11 14Z" fill="${fill}" stroke="#8b6b4a" stroke-width="2"/><path d="M11 14 Q21 17 31 14" stroke="#8b6b4a" stroke-width="2" fill="none"/>`+lbl;
+  return '';
+}
+function headIcon(code,size){
+  const sc=SP[code]; const k=PACK[code]; if(!sc||!k) return '';
+  const s=size||50;
+  return `<svg class="hicon" width="${s}" height="${s}" viewBox="0 0 56 56" aria-hidden="true">${packSVG(k,FILL[code],code)}`+
+    `<g transform="translate(42 41)"><circle r="14" fill="#fff" stroke="${C.line}" stroke-width="1.6"/><g transform="scale(.235)">${sc[0](code+'b')}</g></g></svg>`;
+}
+
+Object.assign(window,{headIcon,microHTML,microThumb,stepIcon,bottleIcon,sprayerIcon,decorateSprayers,sciFigure,renderHeroes,grpIcon});
 })();
