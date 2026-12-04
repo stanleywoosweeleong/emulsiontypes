@@ -114,9 +114,16 @@ ul.con li::before{content:"✗";color:var(--warn)}
 .settings .hrow{display:flex;align-items:center;justify-content:space-between}
 .settings .hrow h3{margin:0}
 .btn-clear{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:0.85rem;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+@media (max-width:479px){.grid2{grid-template-columns:minmax(0,1fr);gap:5px}}
+@media (max-width:640px){html.xl .grid2{grid-template-columns:minmax(0,1fr)}}
 .grid2 label.opt .oicon,.grid2 label.opt .hicon,.grid2 .opt .oicon{width:22px;height:22px}
-label.opt>span{hyphens:auto;-webkit-hyphens:auto}
+label.opt{min-width:0}
+label.opt input{flex:0 0 auto}
+label.opt>span{min-width:0;flex:1 1 auto;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.qty{flex:0 0 auto}
+.seg>button,.grid2>*{min-width:0;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+main{overflow-x:clip}
 label.opt>span>b{white-space:nowrap}
 label.opt svg.inl{width:22px;height:22px;vertical-align:-6px;margin:0 4px 0 0}
 label.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:0.94rem;background:#fff}
@@ -758,10 +765,10 @@ function jar(type,size){
 const JAR3 = {zh:['溶液','乳液','悬浮液'],en:['Solution','Emulsion','Suspension'],ms:['Larutan','Emulsi','Ampaian']};
 
 /* ---------- text size ---------- */
-const APP_VER='v75';
+const APP_VER='v76';
 const SPRAYER_ORDER=[3,0,1,2];
 const SIZES=[18,20,22]; const SIZE_LABEL=['Aa','Aa+','Aa++'];
-function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }
+function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); document.documentElement.classList.toggle('lg',i>=1); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }
 function cycleSize(){ const i=(+(localStorage.getItem('fx_size')||0)+1)%SIZES.length; localStorage.setItem('fx_size',i); applySize(); }
 applySize();
 /* ---------- state ---------- */

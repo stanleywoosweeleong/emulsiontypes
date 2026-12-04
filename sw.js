@@ -1,4 +1,4 @@
-const CACHE = 'formulab-v75-20261204';
+const CACHE = 'formulab-v76-20261204';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./','./index.html','./illus.js','./manifest.json','./icon-192.png','./icon-512.png','./icon-180.png']))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
