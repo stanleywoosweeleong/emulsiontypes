@@ -40,9 +40,12 @@ h2{font-size:1.133rem;font-weight:700;margin:18px 0 8px}
 p.lead{color:var(--ink);margin:0 0 12px;font-size:0.94rem;line-height:1.45;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
 
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
-nav button{flex:1;background:none;border:0;padding:9px 2px 7px;color:var(--soft);font-size:0.85rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button svg{width:22px;height:22px;fill:currentColor}
-nav button.on{color:var(--water)}
+nav button{flex:1;position:relative;background:none;border:0;padding:8px 2px 7px;color:var(--muted);font-size:0.85rem;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:22px;height:22px;padding:3px 16px;box-sizing:content-box;border-radius:14px;fill:currentColor;transition:background-color .2s,fill .2s}
+nav button::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:transparent;transition:background-color .2s}
+nav button.on{color:var(--water);font-weight:800}
+nav button.on svg{background:var(--water);fill:#fff}
+nav button.on::before{background:var(--water)}
 
 /* library */
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -765,7 +768,7 @@ function jar(type,size){
 const JAR3 = {zh:['溶液','乳液','悬浮液'],en:['Solution','Emulsion','Suspension'],ms:['Larutan','Emulsi','Ampaian']};
 
 /* ---------- text size ---------- */
-const APP_VER='v78';
+const APP_VER='v79';
 const SPRAYER_ORDER=[3,0,1,2];
 const SIZES=[18,20,22]; const SIZE_LABEL=['Aa','Aa+','Aa++'];
 function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); document.documentElement.classList.toggle('lg',i>=1); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }
