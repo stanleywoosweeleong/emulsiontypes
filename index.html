@@ -174,6 +174,32 @@ th{background:var(--bg);font-weight:600}
 .calc .tank input{width:90px}
 .calc table{margin-top:10px;background:#fff}
 .calc .verdict{margin-top:10px}
+/* illustrations */
+.hero{margin:0 0 10px;background:linear-gradient(180deg,#e7f1f3,#f3f6f5);border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 0;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto;max-height:110px}
+.micro{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;padding:12px 0 4px;text-align:center}
+.micro figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.micro figcaption{font-size:0.8rem;color:var(--soft);font-weight:700;line-height:1.25}
+.micro .lens{width:min(118px,30vw);height:auto}
+.mvia{display:flex;flex-direction:column;align-items:center;font-size:0.8rem;color:var(--water);font-weight:800;white-space:nowrap}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:0.8rem;color:var(--soft);padding:2px 0 10px;border-bottom:1px solid var(--line)}
+.mleg span{display:inline-flex;align-items:center;gap:4px}
+.grp{display:flex;align-items:center;gap:6px}
+.grp svg{flex:0 0 auto}
+.step{min-height:64px;padding-right:66px}
+.step .sicon{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+label.opt .bicon{flex:0 0 auto;width:24px;height:auto;margin:-4px -2px}
+label.opt>span{min-width:0}
+.seg button.withicon{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 10px}
+.seg button.withicon .spicon{flex:0 0 auto}
+.ifig{margin:6px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.ifig svg{display:block;width:100%;height:auto;font-family:inherit}
+.lensgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 10px;text-align:center}
+.lensgrid svg{width:100%;height:auto;max-width:64px}
+.lensgrid div{display:flex;flex-direction:column;align-items:center;font-size:0.85rem}
+.lensgrid b{color:var(--water)!important}
+.bstrip{display:flex;justify-content:space-around;margin:6px 0 4px}
+.bstrip svg{width:40px;height:auto}
 /* language picker */
 #langPick{position:fixed;inset:0;background:var(--water);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:50;padding:24px}
 #langPick.on{display:flex}
@@ -203,6 +229,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-o
 
 <main>
   <section id="v-lib" class="view on">
+    <div class="hero" data-hero="lib"></div>
     <p class="lead" data-t="libLead"></p>
     <input id="libSearch" name="libSearch" type="search" placeholder="" aria-label="search" oninput="libQ=this.value;renderLib()" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:1.067rem;margin-bottom:8px;background:#fff">
     <div class="seg" id="libFilters" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px"></div>
@@ -210,6 +237,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-o
   </section>
 
   <section id="v-pick" class="view">
+    <div class="hero" data-hero="pick"></div>
     <p class="lead" data-t="pickLead"></p>
     <div class="settings">
       <h3 data-t="pickKind"></h3>
@@ -229,6 +257,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-o
   </section>
 
   <section id="v-mix" class="view">
+    <div class="hero" data-hero="mix"></div>
     <p class="lead" data-t="mixLead"></p>
     <div class="settings">
       <h3 data-t="mixStage"></h3>
@@ -244,6 +273,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-o
   </section>
 
   <section id="v-sci" class="view">
+    <div class="hero" data-hero="sci"></div>
     <p class="lead" data-t="sciLead"></p>
     <div id="sciList"></div>
   </section>
@@ -256,6 +286,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-o
   <button data-v="sci" onclick="show('sci')"><svg viewBox="0 0 24 24"><path d="M9 3h6v2h-1v5.5l5 8.5c.6 1-.1 2-1.2 2H6.2C5.1 21 4.4 20 5 19l5-8.5V5H9zm2 2v6.1l-2.6 4.4h7.2L13 11.1V5z"/></svg><span data-t="navSci"></span></button>
 </nav>
 
+<script src="illus.js"></script>
 <script>
 /* ---------- i18n ---------- */
 const L = {
@@ -716,7 +747,7 @@ function jar(type,size){
 const JAR3 = {zh:['溶液','乳液','悬浮液'],en:['Solution','Emulsion','Suspension'],ms:['Larutan','Emulsi','Ampaian']};
 
 /* ---------- text size ---------- */
-const APP_VER='v72';
+const APP_VER='v73';
 const SPRAYER_ORDER=[3,0,1,2];
 const SIZES=[18,20,22]; const SIZE_LABEL=['Aa','Aa+','Aa++'];
 function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }
@@ -748,7 +779,7 @@ function show(v){
 /* ---------- render ---------- */
 function renderAll(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
-  renderLib(); renderPickForm(); renderPick(); renderMixForm(); renderActForm(); renderMix(); renderSci();
+  renderLib(); renderPickForm(); renderPick(); renderMixForm(); renderActForm(); renderMix(); renderSci(); renderHeroes();
 }
 
 function renderLib(){
@@ -770,6 +801,7 @@ function renderLib(){
       <span class="chev">›</span>
     </button>
     <div class="body">
+      ${microHTML(f.c)}
       <div class="row" style="grid-template-columns:1fr"><span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button class="chip ${getCmp().includes(f.c)?'on':''}" onclick="toggleCmp('${f.c}')">${getCmp().includes(f.c)?'✓ '+t('cmp').btnOn:t('cmp').btn}</button></span></div>
       <div class="row"><span class="k">${t('kDilute')}</span><span><span class="tag ${f.dilute==='emu'||f.dilute==='oil'?'oil':f.dilute==='sol'?'water':'powder'}">${dil[f.dilute][lang]}</span><span class="tag powder">${ptag[f.phase][lang]}</span></span></div>
       <div class="row"><span class="k">${t('kLoad')}</span><span>${f.load}</span></div>
@@ -787,7 +819,7 @@ function renderLib(){
   const shown=new Set(list.map(f=>f.c));
   document.getElementById('libList').innerHTML = cmpHTML() + GRP.map(([g,codes])=>{
     const fs=codes.map(c=>F.find(f=>f.c===c)).filter(f=>f&&shown.has(f.c));
-    return fs.length ? `<div class="grp">${t('grpNames')[g]}</div>`+fs.map(card).join('') : '';
+    return fs.length ? `<div class="grp">${grpIcon(g)}${t('grpNames')[g]}</div>`+fs.map(card).join('') : '';
   }).join('');
 }
 
@@ -857,7 +889,7 @@ function renderPickForm(){
   document.getElementById('purpose').innerHTML=seg(t(ins?'purposeI':'purpose'),pv,'setPurpose(',1);
   document.getElementById('purposeNote').innerHTML = +pv ? `<div class="info" style="margin:8px 0 0">${t(ins?'purposeNoteI':'purposeNote')[pv]}</div>` : '';
   const sp=localStorage.getItem('fx_sprayer')||'3';
-  document.getElementById('sprayer').innerHTML=seg(SPRAYER_ORDER.map(i=>({v:String(i),l:t('sprayers')[i]})),sp,'setSprayer(',1);
+  document.getElementById('sprayer').innerHTML=seg(SPRAYER_ORDER.map(i=>({v:String(i),l:t('sprayers')[i]})),sp,'setSprayer(',1); decorateSprayers('sprayer');
   document.getElementById('sprayerNote').innerHTML = t('sprayerNote')[sp] ? `<div class="info" style="margin:8px 0 0">${t('sprayerNote')[sp]}</div>` : '';
   const ai=sessionStorage.getItem('fx_ai')||'0';
   document.getElementById('aiType').innerHTML=seg(t('ai'),ai,'setAI(',1);
@@ -910,7 +942,7 @@ function renderMixForm(){
   document.getElementById('stageSel').innerHTML=seg(t('stages'),st,'setStage(',3);
   document.getElementById('stageNote').innerHTML = t('stageNote')[st] ? `<div class="info" style="margin:8px 0 0">${t('stageNote')[st]}</div>` : '';
   const sp=localStorage.getItem('fx_sprayer')||'3';
-  document.getElementById('mixSprayer').innerHTML=seg(SPRAYER_ORDER.map(i=>({v:String(i),l:t('sprayers')[i]})),sp,'setSprayerMix(',1);
+  document.getElementById('mixSprayer').innerHTML=seg(SPRAYER_ORDER.map(i=>({v:String(i),l:t('sprayers')[i]})),sp,'setSprayerMix(',1); decorateSprayers('mixSprayer');
   document.getElementById('mixSprayerNote').innerHTML = sp==='2' ? `<div class="info" style="margin:8px 0 0">${t('droneNote')}</div>` : (sp==='3' ? `<div class="info" style="margin:8px 0 0">${t('sprayerNote')[3]}</div>` : '');
   const item=(k)=>{
     const f=F.find(x=>x.c===k);
@@ -952,17 +984,17 @@ function renderMix(){
     ['adj',['adj','foliar','faa','oil','neem','orange','humic']]
   ];
   const S=t('mixSteps'); const MO=t('mixOther');
-  let steps=[`<div class="step"><div>${S.fill}</div></div>`];
+  let steps=[`<div class="step">${stepIcon('fill')}<div>${S.fill}</div></div>`];
   const refused = ((localStorage.getItem('fx_sprayer')||'3')==='2') ? ['oil','neem','orange','WP'] : [];
   groups.forEach(([key,codes])=>{
     const hit=codes.filter(c=>m.includes(c) && !refused.includes(c));
     if(!hit.length) return;
     const Q=getQty();
     const names = hit.map(c=>F.find(x=>x.c===c)?(Q[c]>1?`${c} ×${Q[c]}`:c):MO[c]).join(' → ');
-    steps.push(`<div class="step"><div class="codes">${names}</div><div class="h">${S[key]}</div></div>`);
+    steps.push(`<div class="step">${stepIcon(key)}<div class="codes">${names}</div><div class="h">${S[key]}</div></div>`);
   });
-  steps.push(`<div class="step"><div>${S.top}</div></div>`);
-  steps.push(`<div class="step"><div>${t('mixSteps2').rinse}</div></div>`);
+  steps.push(`<div class="step">${stepIcon('top')}<div>${S.top}</div></div>`);
+  steps.push(`<div class="step">${stepIcon('rinse')}<div>${t('mixSteps2').rinse}</div></div>`);
   let warns=[];
   const drone=(localStorage.getItem('fx_sprayer')||'3')==='2';
   if(drone){
@@ -1099,7 +1131,7 @@ function calcOut(){
 function shareMix(){
   const strip=h=>h.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim();
   const d=window._mixShare||{warns:[],steps:[]};
-  const stepsText=d.steps.map((h,i)=>{const el=document.createElement('div');el.innerHTML=h;const c=el.querySelector('.codes'),hh=el.querySelector('.h');return `${i+1}. `+(c?c.textContent+' — ':'')+(hh?hh.textContent:el.textContent.trim());}).join('\n');
+  const stepsText=d.steps.map((h,i)=>{const el=document.createElement('div');el.innerHTML=h;el.querySelectorAll('svg').forEach(x=>x.remove());const c=el.querySelector('.codes'),hh=el.querySelector('.h');return `${i+1}. `+(c?c.textContent+' — ':'')+(hh?hh.textContent:el.textContent.trim());}).join('\n');
   const text=`${t('shareTitle')} · FormuLab 剂型通\n\n`+(d.warns.length?`${t('shareWarn')}:\n`+d.warns.map(w=>'• '+strip(w)).join('\n')+'\n\n':'')+`${t('jar')}\n\n${t('shareSteps')}:\n${stepsText}`;
   if(navigator.share){ navigator.share({text}).catch(()=>{}); }
   else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
@@ -1152,7 +1184,7 @@ function bottleHTML(){
   return `<div class="calc"><h4>${B.title}</h4>
   <div class="flbl">${B.type}</div>${types}<div class="flbl">${B.store}</div>${sel('store',B.stores,st.store,1)}<div class="flbl">${B.age}</div>${sel('age',B.ages,st.age,3)}
   <div class="flbl">${t('expiry')}</div>${seg(t('expiryOpts'),st.exp||'0',"bottleSet('exp',",3)}
-  <div class="flbl">${B.see}</div><div class="grid2">${B.sees.map((x,i)=>`<label class="opt ${(st.see||[]).includes(i)?'on':''}"><input type="checkbox" name="bottle-see-${i}" ${(st.see||[]).includes(i)?'checked':''} onchange="bottleSee(${i},this)">${x}</label>`).join('')}</div>
+  <div class="flbl">${B.see}</div><div class="grid2">${B.sees.map((x,i)=>`<label class="opt ${(st.see||[]).includes(i)?'on':''}"><input type="checkbox" name="bottle-see-${i}" ${(st.see||[]).includes(i)?'checked':''} onchange="bottleSee(${i},this)">${bottleIcon(i)}<span>${x}</span></label>`).join('')}</div>
   <div id="bottleOut">${bottleOut()}</div></div>`;
 }
 function bottleOut(){
@@ -1195,7 +1227,7 @@ function aboutHTML(){ const A=t('about'); const open=localStorage.getItem('fx_ab
 function renderSci(){
   const prevOpen=[...document.querySelectorAll('#sciList details')].map(d=>d.open); const y=window.scrollY;
   const j3 = JAR3[lang].map((n,i)=>`<div>${jar(['sol','emu','sus'][i],72)}<div>${n}</div></div>`).join('');
-  document.getElementById('sciList').innerHTML = t('sci').map(([h,b],i)=>`<details ${i===0?'open':''}><summary>${h}</summary><div class="in">${tablesToCards(b).replace('JAR3',j3).replace('DCALC',dcalHTML()).replace('CALC',calcHTML()).replace('BOTTLE',bottleHTML())}</div></details>`).join('') + aboutHTML() + `<div class="empty" style="margin-top:14px">${t('version')} ${APP_VER} · FormuLab 剂型通</div>`;
+  document.getElementById('sciList').innerHTML = t('sci').map(([h,b],i)=>`<details ${i===0?'open':''}><summary>${h}</summary><div class="in">${sciFigure(i)}${tablesToCards(b).replace('JAR3',j3).replace('DCALC',dcalHTML()).replace('CALC',calcHTML()).replace('BOTTLE',bottleHTML())}</div></details>`).join('') + aboutHTML() + `<div class="empty" style="margin-top:14px">${t('version')} ${APP_VER} · FormuLab 剂型通</div>`;
   if(prevOpen.length){ [...document.querySelectorAll('#sciList details')].forEach((d,i)=>{ if(prevOpen[i]!==undefined && !d.classList.contains('about')) d.open=prevOpen[i]; }); requestAnimationFrame(()=>window.scrollTo(0,y)); }
 }
 
