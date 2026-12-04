@@ -40,7 +40,7 @@ const P={
   wdrop:(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#a9d6e2" stroke="${C.water}" stroke-width=".9"/><circle cx="${f1(x-r*.35)}" cy="${f1(y-r*.35)}" r="${f1(r*.28)}" fill="#fff" opacity=".75"/>`,
   part:(x,y,r,R)=>{ const n=5+Math.floor(R()*3), a0=R()*6.28; let d=''; for(let i=0;i<n;i++){ const a=a0+i*6.283/n, rr=r*(.7+R()*.35); d+=(i?'L':'M')+f1(x+Math.cos(a)*rr)+' '+f1(y+Math.sin(a)*rr); }
     return `<path d="${d}Z" fill="${C.part}" stroke="${C.partLine}" stroke-width=".8" stroke-linejoin="round"/>`; },
-  cap:(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#fff" stroke="${C.water}" stroke-width="1.8"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.55)}" fill="${C.oil}"/>`,
+  cap:(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#fffdf8" stroke="${C.water}" stroke-width="1.8"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.55)}" fill="${C.oil}"/>`,
   dis:(x,y,r,R,col)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="1.3" fill="${col||C.water}" opacity=".7"/>`,
   disA:(x,y)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="1.4" fill="${C.oilLine}" opacity=".8"/>`,
   fine:(x,y,r,R)=>P.part(x,y,2,R),
@@ -69,7 +69,7 @@ const LR=54;
 function lensSVG(seed,scene,size){
   const s=size||110;
   return `<svg class="lens" width="${s}" height="${s}" viewBox="-60 -60 120 120" aria-hidden="true">`+
-    `<circle r="58" fill="#fff" stroke="${C.line}" stroke-width="3"/>`+scene(seed)+
+    `<circle r="58" fill="#fffdf8" stroke="${C.line}" stroke-width="3"/>`+scene(seed)+
     `<circle r="${LR}" fill="none" stroke="#000" stroke-opacity=".06" stroke-width="5"/>`+
     `<path d="M-40 -30 A50 50 0 0 1 -18 -48" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></svg>`;
 }
@@ -144,11 +144,11 @@ function microThumb(code,size){ const s=SP[code]; return s?lensSVG(code+'t',s[1]
 function tank(level,liquid,extra){
   const top=52-level*36;
   return `<svg class="sicon" width="52" height="52" viewBox="0 0 56 56" aria-hidden="true">`+
-  `<path d="M10 16 H46 V48 a4 4 0 0 1 -4 4 H14 a4 4 0 0 1 -4 -4Z" fill="#fff" stroke="${C.water}" stroke-width="2.4"/>`+
+  `<path d="M10 16 H46 V48 a4 4 0 0 1 -4 4 H14 a4 4 0 0 1 -4 -4Z" fill="#fffdf8" stroke="${C.water}" stroke-width="2.4"/>`+
   (level>0?`<path d="M11.2 ${f1(top)} H44.8 V48 a2.8 2.8 0 0 1 -2.8 2.8 H14 a2.8 2.8 0 0 1 -2.8 -2.8Z" fill="${liquid||'#cfe7ee'}"/>`:'')+
   `<path d="M8 16 H48" stroke="${C.water}" stroke-width="3" stroke-linecap="round"/>`+(extra||'')+`</svg>`;
 }
-const pourBottle=(fill,stream)=>`<g transform="translate(34 2) rotate(35)"><rect x="0" y="4" width="12" height="16" rx="2.5" fill="#fff" stroke="${C.ink}" stroke-width="1.4"/><rect x="3" y="0" width="6" height="5" fill="${C.ink}"/><rect x="1.5" y="10" width="9" height="8.5" rx="1.5" fill="${fill}"/></g><path d="M31 10 Q29 18 28 28" stroke="${stream}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+const pourBottle=(fill,stream)=>`<g transform="translate(34 2) rotate(35)"><rect x="0" y="4" width="12" height="16" rx="2.5" fill="#fffdf8" stroke="${C.ink}" stroke-width="1.4"/><rect x="3" y="0" width="6" height="5" fill="${C.ink}"/><rect x="1.5" y="10" width="9" height="8.5" rx="1.5" fill="${fill}"/></g><path d="M31 10 Q29 18 28 28" stroke="${stream}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
 const swirl=`<path d="M20 40 a8 4 0 1 0 16 0" fill="none" stroke="${C.water}" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M34 37 l3 3 -4 1.5" fill="none" stroke="${C.water}" stroke-width="1.6"/>`;
 const STEP={
   fill:()=>tank(.5,null,`<path d="M4 4 H18 V9" stroke="${C.ink}" stroke-width="3" fill="none"/><path d="M18 10 V30" stroke="#8cc6d4" stroke-width="3" stroke-dasharray="4 2"/>`+swirl),
@@ -157,7 +157,7 @@ const STEP={
   flow:()=>tank(.55,'#dcdcd4',pourBottle('#bdb8ab','#a8a397')+swirl),
   emul:()=>tank(.6,'#f6eedd',pourBottle(C.oil,C.oil)+swirl),
   sol:()=>tank(.65,'#cfe7ee',pourBottle('#bfe0e8','#9fd0dc')+swirl),
-  adj:()=>tank(.7,'#e8efe6',`<g transform="translate(30 0) rotate(20)"><rect x="2" y="0" width="7" height="6" rx="3" fill="${C.warn}"/><path d="M3 6 H8 L7 20 H4Z" fill="#fff" stroke="${C.ink}" stroke-width="1.2"/></g><path d="M29 24 c-1.6 2.4 -2.4 3.6 -2.4 4.8 a2.4 2.4 0 0 0 4.8 0 c0 -1.2 -.8 -2.4 -2.4 -4.8Z" fill="#7fb27a"/>`+swirl),
+  adj:()=>tank(.7,'#e8efe6',`<g transform="translate(30 0) rotate(20)"><rect x="2" y="0" width="7" height="6" rx="3" fill="${C.warn}"/><path d="M3 6 H8 L7 20 H4Z" fill="#fffdf8" stroke="${C.ink}" stroke-width="1.2"/></g><path d="M29 24 c-1.6 2.4 -2.4 3.6 -2.4 4.8 a2.4 2.4 0 0 0 4.8 0 c0 -1.2 -.8 -2.4 -2.4 -4.8Z" fill="#7fb27a"/>`+swirl),
   top:()=>tank(.92,null,`<path d="M4 4 H18 V9" stroke="${C.ink}" stroke-width="3" fill="none"/><path d="M18 10 V18" stroke="#8cc6d4" stroke-width="3"/>`+swirl),
   rinse:()=>tank(.2,null,`<path d="M28 6 a10 10 0 1 1 -9.5 7" fill="none" stroke="${C.ok}" stroke-width="2.4"/><path d="M15 9 l3.5 4.5 4.5 -3" fill="none" stroke="${C.ok}" stroke-width="2.4" stroke-linecap="round"/><text x="28" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="${C.ok}">×3</text>`)
 };
@@ -166,7 +166,7 @@ function stepIcon(k){ return STEP[k]?STEP[k]():''; }
 /* ---------- bottle symptoms ---------- */
 function bottle(inner,extra){
   return `<svg class="bicon" width="34" height="44" viewBox="0 0 40 52" aria-hidden="true">`+
-  `<rect x="14" y="1" width="12" height="7" rx="1.5" fill="${C.water}"/><path d="M15 8 H25 V12 Q33 14 33 22 V46 a4 4 0 0 1 -4 4 H11 a4 4 0 0 1 -4 -4 V22 Q7 14 15 12Z" fill="#fff" stroke="${C.line}" stroke-width="2"/>`+
+  `<rect x="14" y="1" width="12" height="7" rx="1.5" fill="${C.water}"/><path d="M15 8 H25 V12 Q33 14 33 22 V46 a4 4 0 0 1 -4 4 H11 a4 4 0 0 1 -4 -4 V22 Q7 14 15 12Z" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/>`+
   inner+(extra||'')+`</svg>`;
 }
 const bodyFill=(c,y)=>`<path d="M8.5 ${y||22} H31.5 V46 a3 3 0 0 1 -3 3 H11.5 a3 3 0 0 1 -3 -3Z" fill="${c}"/>`;
@@ -199,7 +199,7 @@ function decorateSprayers(id){
 
 /* ---------- science section figures ---------- */
 const txt=(x,y,s,o)=>`<text x="${x}" y="${y}" text-anchor="${(o&&o.a)||'middle'}" font-size="${(o&&o.fs)||11}" font-weight="${(o&&o.fw)||700}" fill="${(o&&o.c)||C.ink}">${esc(s)}</text>`;
-function jarShape(x,y,inner){ return `<g transform="translate(${x} ${y})"><path d="M4 0 H40 V6 H44 V70 a6 6 0 0 1 -6 6 H6 a6 6 0 0 1 -6 -6 V6 H4Z" fill="#fff" stroke="${C.line}" stroke-width="2"/>${inner}</g>`; }
+function jarShape(x,y,inner){ return `<g transform="translate(${x} ${y})"><path d="M4 0 H40 V6 H44 V70 a6 6 0 0 1 -6 6 H6 a6 6 0 0 1 -6 -6 V6 H4Z" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/>${inner}</g>`; }
 function txtW(x,y,str,max,o){ const words=String(str).split(' '); const lines=[]; let cur='';
   words.forEach(w=>{ if(cur&&(cur+' '+w).length>max){ lines.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) lines.push(cur);
   const lh=((o&&o.fs)||11)*1.2; return lines.map((l,i)=>txt(x,y+i*lh,l,o)).join(''); }
@@ -243,23 +243,23 @@ const SCI={
 6:()=>{ const L=T(); let b=''; const x0=[6,94,182,270];
   b+=jarShape(x0[0]+12,6,`<rect x="2" y="16" width="40" height="56" fill="${C.waterBg}"/>`)+txt(x0[0]+34,58,'1 L',{fs:12,c:C.water});
   b+=jarShape(x0[1]+12,6,`<rect x="2" y="16" width="40" height="56" fill="${C.milk}"/>`+P.oil(14,40,4)+P.oil(28,52,4)+P.part(20,62,3.5,rng('j')))+[1,2,3].map((n,i)=>`<g><circle cx="${x0[1]+68}" cy="${20+i*18}" r="7" fill="${C.water}"/>${txt(x0[1]+68,24+i*18,String(n),{fs:10,c:'#fff'})}</g>`).join('');
-  b+=`<circle cx="${x0[2]+40}" cy="44" r="28" fill="#fff" stroke="${C.water}" stroke-width="3"/><path d="M${x0[2]+40} 44 V24 M${x0[2]+40} 44 L${x0[2]+54} 44" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><path d="M${x0[2]+40} 16 A28 28 0 0 1 ${x0[2]+68} 44 L${x0[2]+40} 44Z" fill="${C.water}" opacity=".18"/>`+txt(x0[2]+40,88,'15 min',{fs:11,c:C.water});
+  b+=`<circle cx="${x0[2]+40}" cy="44" r="28" fill="#fffdf8" stroke="${C.water}" stroke-width="3"/><path d="M${x0[2]+40} 44 V24 M${x0[2]+40} 44 L${x0[2]+54} 44" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><path d="M${x0[2]+40} 16 A28 28 0 0 1 ${x0[2]+68} 44 L${x0[2]+40} 44Z" fill="${C.water}" opacity=".18"/>`+txt(x0[2]+40,88,'15 min',{fs:11,c:C.water});
   b+=jarShape(x0[3]+2,10,`<rect x="2" y="16" width="40" height="56" fill="${C.milk}"/>`)+`<circle cx="${x0[3]+38}" cy="12" r="8" fill="${C.ok}"/><path d="M${x0[3]+34} 12 l3 3 5 -6" stroke="#fff" stroke-width="2" fill="none"/>`;
   b+=`<g transform="translate(${x0[3]+40} 30) scale(.62)">`+jarShape(0,0,`<rect x="2" y="16" width="40" height="56" fill="${C.waterBg}"/><rect x="2" y="16" width="40" height="8" fill="${C.oil}"/><rect x="2" y="62" width="40" height="10" fill="#8a8578"/>`+P.part(14,40,4,rng('f1'))+P.part(30,48,5,rng('f2')))+`</g><circle cx="${x0[3]+70}" cy="34" r="7" fill="${C.warn}"/><path d="M${x0[3]+67} 31 l6 6 m0 -6 l-6 6" stroke="#fff" stroke-width="2"/>`;
   L.jar.forEach((s,i)=>{ b+=txt(x0[i]+40,106,s,{fs:9.5,fw:600}); });
   return fig('0 0 358 114',b); },
 7:()=>{ const L=T(); let b='';
-  const bot=(x,h,lbl,vol,fill)=>`<g transform="translate(${x} 0)"><rect x="12" y="${86-h-10}" width="16" height="10" rx="2" fill="${C.water}"/><rect x="0" y="${86-h}" width="40" height="${h}" rx="6" fill="#fff" stroke="${C.line}" stroke-width="2"/><rect x="2" y="${86-h+10}" width="36" height="${h-12}" rx="4" fill="${fill}"/>${txt(20,100,lbl,{fs:10.5})}${txt(20,113,vol,{fs:10.5,c:C.water})}</g>`;
+  const bot=(x,h,lbl,vol,fill)=>`<g transform="translate(${x} 0)"><rect x="12" y="${86-h-10}" width="16" height="10" rx="2" fill="${C.water}"/><rect x="0" y="${86-h}" width="40" height="${h}" rx="6" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><rect x="2" y="${86-h+10}" width="36" height="${h-12}" rx="4" fill="${fill}"/>${txt(20,100,lbl,{fs:10.5})}${txt(20,113,vol,{fs:10.5,c:C.water})}</g>`;
   b+=bot(20,70,'250 g/L','1 L',C.oil)+bot(96,44,'430 g/L','0.58 L','#d9922a');
   b+=`<path d="M146 54 H186 m-6 -6 l6 6 -6 6" stroke="${C.water}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-  b+=`<path d="M200 30 H300 V92 a6 6 0 0 1 -6 6 H206 a6 6 0 0 1 -6 -6Z" fill="#fff" stroke="${C.water}" stroke-width="2.4"/><rect x="202" y="46" width="96" height="50" rx="4" fill="#f6eedd"/>`+txt(250,76,'= 250 g',{fs:16,fw:800,c:C.oilLine})+txt(250,116,L.load,{fs:10,fw:600});
+  b+=`<path d="M200 30 H300 V92 a6 6 0 0 1 -6 6 H206 a6 6 0 0 1 -6 -6Z" fill="#fffdf8" stroke="${C.water}" stroke-width="2.4"/><rect x="202" y="46" width="96" height="50" rx="4" fill="#f6eedd"/>`+txt(250,76,'= 250 g',{fs:16,fw:800,c:C.oilLine})+txt(250,116,L.load,{fs:10,fw:600});
   return fig('0 0 330 122',b); },
 8:()=>{ const L=T(); let b='';
-  b+=`<rect x="4" y="6" width="104" height="84" rx="8" fill="${C.waterBg}"/>`+P.oil(40,40,12)+P.oil(70,58,10)+[[22,24,'Ca'],[60,22,'Mg'],[88,34,'Ca'],[30,70,'Mg'],[90,78,'Ca']].map(([x,y,s])=>`<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${C.warn}" stroke-width="1.6"/>`+txt(x,y+3.5,s,{fs:8.5,c:C.warn})).join('');
+  b+=`<rect x="4" y="6" width="104" height="84" rx="8" fill="${C.waterBg}"/>`+P.oil(40,40,12)+P.oil(70,58,10)+[[22,24,'Ca'],[60,22,'Mg'],[88,34,'Ca'],[30,70,'Mg'],[90,78,'Ca']].map(([x,y,s])=>`<circle cx="${x}" cy="${y}" r="9" fill="#fffdf8" stroke="${C.warn}" stroke-width="1.6"/>`+txt(x,y+3.5,s,{fs:8.5,c:C.warn})).join('');
   const sc=['#d9534f','#e8893a','#f0c419','#9acd32','#4caf50','#2e9e8f','#2a7fb8','#3f51b5','#6a3fa0'];
   sc.forEach((c,i)=>{ b+=`<rect x="${124+i*12}" y="34" width="12" height="22" fill="${c}"/>`; });
   b+=`<rect x="${124+3.5*12-2}" y="28" width="${2*12+4}" height="34" rx="3" fill="none" stroke="${C.ink}" stroke-width="2.4"/>`+txt(130,76,'3',{fs:10})+txt(178,76,'5.5–6.5',{fs:10,c:C.ok})+txt(226,76,'11',{fs:10})+txt(178,22,L.phGood,{fs:9.5,fw:600,c:C.ok});
-  b+=`<g transform="translate(270 6)"><rect x="12" y="4" width="12" height="62" rx="6" fill="#fff" stroke="${C.ink}" stroke-width="2"/><circle cx="18" cy="72" r="10" fill="${C.warn}" stroke="${C.ink}" stroke-width="2"/><rect x="15.5" y="26" width="5" height="44" fill="${C.warn}"/><path d="M28 14 H40 M28 26 H36 M28 38 H40 M28 50 H36" stroke="${C.ink}" stroke-width="1.4"/></g>`+txt(318,22,L.hot,{a:'start',fs:9.5,c:C.warn});
+  b+=`<g transform="translate(270 6)"><rect x="12" y="4" width="12" height="62" rx="6" fill="#fffdf8" stroke="${C.ink}" stroke-width="2"/><circle cx="18" cy="72" r="10" fill="${C.warn}" stroke="${C.ink}" stroke-width="2"/><rect x="15.5" y="26" width="5" height="44" fill="${C.warn}"/><path d="M28 14 H40 M28 26 H36 M28 38 H40 M28 50 H36" stroke="${C.ink}" stroke-width="1.4"/></g>`+txt(318,22,L.hot,{a:'start',fs:9.5,c:C.warn});
   b+=txt(56,106,L.water3[0])+txt(178,106,L.water3[1])+txt(290,106,L.water3[2]);
   return fig('0 0 352 112',b); },
 9:()=>{ const L=T(); let b='';
@@ -274,7 +274,7 @@ const SCI={
 11:()=>{ const L=T(); let b='';
   b+=`<g transform="translate(156 2)"><path d="M6 6 H34 L30 40 H10Z" fill="#ebe8e0" stroke="${C.part}" stroke-width="1.6"/><path d="M6 6 H34" stroke="${C.part}" stroke-width="3"/>${txt(20,30,'g',{fs:15,fw:800,c:C.part})}</g>`+txt(176,58,L.same,{fs:10,fw:700});
   b+=`<path d="M150 28 Q100 30 80 58 m-1 -9 l1 9 8 -4 M202 28 Q250 30 266 58 m-8 -5 l8 5 1 -9" stroke="${C.water}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-  b+=`<g transform="translate(14 66)"><path d="M0 0 H124 V48 a6 6 0 0 1 -6 6 H6 a6 6 0 0 1 -6 -6Z" fill="#fff" stroke="${C.water}" stroke-width="2.4"/><rect x="2" y="8" width="120" height="44" rx="4" fill="#cfe7ee"/><g transform="translate(16 30)">${scatter('d1',11,[['oil',3,2,3]])}</g><g transform="translate(108 30)">${scatter('d2',11,[['oil',3,2,3]])}</g></g>`+txt(76,102,'300 L',{fs:16,fw:800,c:C.water});
+  b+=`<g transform="translate(14 66)"><path d="M0 0 H124 V48 a6 6 0 0 1 -6 6 H6 a6 6 0 0 1 -6 -6Z" fill="#fffdf8" stroke="${C.water}" stroke-width="2.4"/><rect x="2" y="8" width="120" height="44" rx="4" fill="#cfe7ee"/><g transform="translate(16 30)">${scatter('d1',11,[['oil',3,2,3]])}</g><g transform="translate(108 30)">${scatter('d2',11,[['oil',3,2,3]])}</g></g>`+txt(76,102,'300 L',{fs:16,fw:800,c:C.water});
   b+=`<g transform="translate(232 60) scale(1.1)">`+SPRAYER[2].replace(/<svg[^>]*>|<\/svg>/g,'')+`</g><rect x="262" y="84" width="22" height="16" rx="3" fill="${C.oil}" stroke="${C.oilLine}" stroke-width="1.6"/>`+txt(312,98,'15 L',{fs:16,fw:800,c:C.water});
   b+=txt(76,136,L.drone[0],{fs:11})+txt(272,136,L.drone[1],{fs:11})+txt(272,150,L.conc,{fs:10,c:C.warn});
   return fig('0 0 352 156',b); },
@@ -289,7 +289,7 @@ function heroLib(){
   codes.forEach(([c,k],i)=>{ const x=14+i*49, h=[60,52,46,58,50,56,54][i], y=76-h;
     if(k==='gran'){ b+=`<path d="M${x} ${y+6} H${x+36} L${x+33} 76 H${x+3}Z" fill="#ebe8e0" stroke="${C.part}" stroke-width="1.6"/><path d="M${x} ${y+6} H${x+36}" stroke="${C.part}" stroke-width="3"/>`+P.gran(x+12,y+40,5,rng(c))+P.gran(x+24,y+46,5,rng(c+1))+txt(x+18,y+24,c,{fs:10,fw:800,c:C.ink}); return; }
     const fill={emu:C.milk,sus:'#dcdcd4',sol:'#cfe7ee',cap:C.waterBg,od:C.oilBg,emu2:C.milk}[k];
-    b+=`<rect x="${x+11}" y="${y-8}" width="14" height="9" rx="2" fill="${C.water}"/><rect x="${x}" y="${y}" width="36" height="${h}" rx="7" fill="#fff" stroke="${C.line}" stroke-width="2"/><rect x="${x+3}" y="${y+18}" width="30" height="${h-21}" rx="5" fill="${fill}"/>`;
+    b+=`<rect x="${x+11}" y="${y-8}" width="14" height="9" rx="2" fill="${C.water}"/><rect x="${x}" y="${y}" width="36" height="${h}" rx="7" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><rect x="${x+3}" y="${y+18}" width="30" height="${h-21}" rx="5" fill="${fill}"/>`;
     const R=rng(c); const inner=k==='emu'||k==='emu2'?(i=>P.oil(x+8+R()*20,y+24+R()*(h-30),2.4)):k==='sus'?(()=>P.part(x+8+R()*20,y+24+R()*(h-30),2.4,R)):k==='cap'?(()=>P.cap(x+9+R()*18,y+26+R()*(h-34),3.6)):k==='od'?(()=>P.part(x+8+R()*20,y+24+R()*(h-30),2.4,R)):(()=>P.dis(x+8+R()*20,y+24+R()*(h-30)));
     for(let n=0;n<(k==='cap'?3:6);n++) b+=inner();
     b+=`<rect x="${x+4}" y="${y+4}" width="28" height="12" rx="2" fill="#fff"/>`+txt(x+18,y+14,c,{fs:10,fw:800,c:C.water});
@@ -303,16 +303,16 @@ function heroPick(){
   b+=`<g transform="translate(92 0) scale(.9)">`+SPRAYER[2].replace(/<svg[^>]*>|<\/svg>/g,'')+`</g>`;
   const pod=[[200,40,'1',C.water],[150,54,'2','#6c9aa5'],[250,62,'3','#a6c2c8']];
   pod.forEach(([x,y,n,c])=>{ b+=`<rect x="${x}" y="${y}" width="46" height="${80-y}" rx="3" fill="${c}"/>`+txt(x+23,y+18,n,{fs:15,fw:800,c:'#fff'}); });
-  b+=`<g transform="translate(211 6)"><rect x="6" y="0" width="12" height="7" rx="2" fill="${C.ink}"/><rect x="0" y="6" width="24" height="28" rx="5" fill="#fff" stroke="${C.line}" stroke-width="2"/><rect x="3" y="16" width="18" height="15" rx="3" fill="${C.milk}"/>${P.oil(9,22,2.4)}${P.oil(15,27,2.4)}</g>`;
+  b+=`<g transform="translate(211 6)"><rect x="6" y="0" width="12" height="7" rx="2" fill="${C.ink}"/><rect x="0" y="6" width="24" height="28" rx="5" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><rect x="3" y="16" width="18" height="15" rx="3" fill="${C.milk}"/>${P.oil(9,22,2.4)}${P.oil(15,27,2.4)}</g>`;
   b+=`<path d="M300 20 l4 8 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1Z" fill="${C.oil}"/>`;
   return b;
 }
 function heroMix(){
   let b=`<rect x="0" y="82" width="360" height="6" rx="3" fill="#dfe6e4"/>`;
-  b+=`<path d="M120 20 H240 V74 a8 8 0 0 1 -8 8 H128 a8 8 0 0 1 -8 -8Z" fill="#fff" stroke="${C.water}" stroke-width="3"/><path d="M122.5 38 H237.5 V74 a5.5 5.5 0 0 1 -5.5 5.5 H128 a5.5 5.5 0 0 1 -5.5 -5.5Z" fill="#cfe7ee"/><path d="M114 20 H246" stroke="${C.water}" stroke-width="4" stroke-linecap="round"/>`;
+  b+=`<path d="M120 20 H240 V74 a8 8 0 0 1 -8 8 H128 a8 8 0 0 1 -8 -8Z" fill="#fffdf8" stroke="${C.water}" stroke-width="3"/><path d="M122.5 38 H237.5 V74 a5.5 5.5 0 0 1 -5.5 5.5 H128 a5.5 5.5 0 0 1 -5.5 -5.5Z" fill="#cfe7ee"/><path d="M114 20 H246" stroke="${C.water}" stroke-width="4" stroke-linecap="round"/>`;
   b+=`<path d="M160 62 a20 7 0 1 0 40 0" fill="none" stroke="${C.water}" stroke-width="2" stroke-dasharray="4 3"/><path d="M196 58 l5 4 -6 2" fill="none" stroke="${C.water}" stroke-width="2"/>`;
   const items=[[20,'#ebe8e0','1'],[60,'#bdb8ab','2'],[280,C.oil,'3'],[320,'#bfe0e8','4']];
-  items.forEach(([x,c,n],i)=>{ b+=`<rect x="${x+8}" y="20" width="12" height="7" rx="2" fill="${C.ink}"/><rect x="${x}" y="26" width="28" height="40" rx="6" fill="#fff" stroke="${C.line}" stroke-width="2"/><rect x="${x+3}" y="38" width="22" height="25" rx="4" fill="${c}"/><circle cx="${x+14}" cy="78" r="8" fill="${C.water}"/>`+txt(x+14,82,n,{fs:10,fw:800,c:'#fff'}); });
+  items.forEach(([x,c,n],i)=>{ b+=`<rect x="${x+8}" y="20" width="12" height="7" rx="2" fill="${C.ink}"/><rect x="${x}" y="26" width="28" height="40" rx="6" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><rect x="${x+3}" y="38" width="22" height="25" rx="4" fill="${c}"/><circle cx="${x+14}" cy="78" r="8" fill="${C.water}"/>`+txt(x+14,82,n,{fs:10,fw:800,c:'#fff'}); });
   b+=`<path d="M92 44 Q108 30 124 34 m-6 -6 l6 6 -8 2" stroke="${C.water}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M276 44 Q256 30 238 34 m6 -6 l-6 6 8 2" stroke="${C.water}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
   return b;
 }
@@ -321,9 +321,9 @@ function heroSci(){
   /* microscope */
   b+=`<g transform="translate(40 4)"><rect x="0" y="70" width="60" height="8" rx="3" fill="${C.ink}"/><path d="M40 70 V30" stroke="${C.ink}" stroke-width="8"/><rect x="8" y="48" width="44" height="6" rx="2" fill="${C.water}"/><g transform="rotate(-25 30 20)"><rect x="22" y="0" width="14" height="40" rx="3" fill="${C.water}"/><rect x="20" y="-4" width="18" height="8" rx="2" fill="${C.ink}"/></g></g>`;
   b+=`<path d="M108 30 Q130 20 150 34" stroke="${C.line}" stroke-width="2" stroke-dasharray="4 3" fill="none"/>`;
-  b+=`<g transform="translate(190 44) scale(.68)"><circle r="58" fill="#fff" stroke="${C.line}" stroke-width="3"/>${bg(C.waterBg)}${scatter('hero',LR,[['oil',7,5,9],['part',6,5,8],['cap',4,7,9]])}</g>`;
+  b+=`<g transform="translate(190 44) scale(.68)"><circle r="58" fill="#fffdf8" stroke="${C.line}" stroke-width="3"/>${bg(C.waterBg)}${scatter('hero',LR,[['oil',7,5,9],['part',6,5,8],['cap',4,7,9]])}</g>`;
   /* flask */
-  b+=`<g transform="translate(270 10)"><path d="M18 0 H38 V6 H34 V28 L52 64 a6 6 0 0 1 -5 9 H9 a6 6 0 0 1 -5 -9 L22 28 V6 H18Z" fill="#fff" stroke="${C.ink}" stroke-width="2"/><path d="M12 48 H44 L50 64 a4 4 0 0 1 -4 6 H10 a4 4 0 0 1 -4 -6Z" fill="#cfe7ee"/>${P.oil(18,58,3)}${P.oil(32,62,3.5)}${P.oil(26,52,2.4)}</g>`;
+  b+=`<g transform="translate(270 10)"><path d="M18 0 H38 V6 H34 V28 L52 64 a6 6 0 0 1 -5 9 H9 a6 6 0 0 1 -5 -9 L22 28 V6 H18Z" fill="#fffdf8" stroke="${C.ink}" stroke-width="2"/><path d="M12 48 H44 L50 64 a4 4 0 0 1 -4 6 H10 a4 4 0 0 1 -4 -6Z" fill="#cfe7ee"/>${P.oil(18,58,3)}${P.oil(32,62,3.5)}${P.oil(26,52,2.4)}</g>`;
   return b;
 }
 const HERO={lib:heroLib,pick:heroPick,mix:heroMix,sci:heroSci};
@@ -340,11 +340,11 @@ const FILL={EC:C.solvent,EW:C.milk,ME:'#f3ead2',SC:'#dcdcd4',SE:'#e4dccb',OD:C.o
   WP:'#e2ddd0',SP:'#e6eef0',EP:'#eae4d2',DP:'#e2ddd0',WG:C.gran,SG:'#cfe0e4',EG:'#ecdcb2',GR:'#c9b48f'};
 function packSVG(kind,fill,code){
   const lbl=`<rect x="11" y="27" width="20" height="9" rx="1.5" fill="#fff" opacity=".9"/><path d="M14 31.5 H28" stroke="${C.water}" stroke-width="1.6"/>`;
-  if(kind==='bottle'||kind==='seedbottle') return `<rect x="15" y="4" width="12" height="6" rx="1.5" fill="${C.water}"/><path d="M16 10 H26 V13 Q35 15 35 23 V46 a4 4 0 0 1 -4 4 H11 a4 4 0 0 1 -4 -4 V23 Q7 15 16 13Z" fill="#fff" stroke="${C.line}" stroke-width="2"/><path d="M8.5 22 H33.5 V46 a3 3 0 0 1 -3 3 H11.5 a3 3 0 0 1 -3 -3Z" fill="${fill}"/>`+lbl+
+  if(kind==='bottle'||kind==='seedbottle') return `<rect x="15" y="4" width="12" height="6" rx="1.5" fill="${C.water}"/><path d="M16 10 H26 V13 Q35 15 35 23 V46 a4 4 0 0 1 -4 4 H11 a4 4 0 0 1 -4 -4 V23 Q7 15 16 13Z" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><path d="M8.5 22 H33.5 V46 a3 3 0 0 1 -3 3 H11.5 a3 3 0 0 1 -3 -3Z" fill="${fill}"/>`+lbl+
     (kind==='seedbottle'?[[6,51],[14,53],[22,52]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="2.6" fill="#c2577a" stroke="#8e3556" stroke-width=".8"/>`).join(''):'');
   if(kind==='can') return `<path d="M26 8 L34 2 L36 5 L29 10Z" fill="${C.ink}"/><path d="M8 12 H28 L32 16 V48 a3 3 0 0 1 -3 3 H11 a3 3 0 0 1 -3 -3Z" fill="${fill}" stroke="${C.oilLine}" stroke-width="2"/><rect x="12" y="8" width="10" height="5" rx="1.5" fill="${C.oilLine}"/><path d="M10 20 H30" stroke="${C.oilLine}" stroke-width="1" opacity=".6"/>`+lbl;
   if(kind==='sachet') return `<path d="M7 9 l3 -3 3 3 3 -3 3 3 3 -3 3 3 3 -3 3 3 3 -3 V48 a3 3 0 0 1 -3 3 H10 a3 3 0 0 1 -3 -3Z" fill="#dfe7e5" stroke="${C.line}" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="14" width="22" height="34" rx="3" fill="${fill}"/><path d="M12 18 L18 44" stroke="#fff" stroke-width="2" opacity=".5"/>`+lbl;
-  if(kind==='tub') return `<rect x="5" y="10" width="32" height="7" rx="2" fill="${C.water}"/><path d="M7 17 H35 L32 50 H10Z" fill="#fff" stroke="${C.line}" stroke-width="2"/><path d="M9 24 H33 L31 48 H11Z" fill="${fill}"/>`+[[15,40],[22,44],[28,39],[19,34]].map(([x,y],i)=>P.gran(x,y,3,rng(code+i))).join('')+`<rect x="11" y="21" width="20" height="8" rx="1.5" fill="#fff" opacity=".9"/><path d="M14 25 H28" stroke="${C.water}" stroke-width="1.6"/>`;
+  if(kind==='tub') return `<rect x="5" y="10" width="32" height="7" rx="2" fill="${C.water}"/><path d="M7 17 H35 L32 50 H10Z" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><path d="M9 24 H33 L31 48 H11Z" fill="${fill}"/>`+[[15,40],[22,44],[28,39],[19,34]].map(([x,y],i)=>P.gran(x,y,3,rng(code+i))).join('')+`<rect x="11" y="21" width="20" height="8" rx="1.5" fill="#fff" opacity=".9"/><path d="M14 25 H28" stroke="${C.water}" stroke-width="1.6"/>`;
   if(kind==='sack') return `<path d="M9 8 Q21 4 33 8 L31 14 Q38 30 35 46 a4 4 0 0 1 -4 4 H11 a4 4 0 0 1 -4 -4 Q4 30 11 14Z" fill="${fill}" stroke="#8b6b4a" stroke-width="2"/><path d="M11 14 Q21 17 31 14" stroke="#8b6b4a" stroke-width="2" fill="none"/>`+lbl;
   return '';
 }
@@ -352,7 +352,7 @@ function headIcon(code,size){
   const sc=SP[code]; const k=PACK[code]; if(!sc||!k) return '';
   const s=size||50;
   return `<svg class="hicon" width="${s}" height="${s}" viewBox="0 0 56 56" aria-hidden="true">${packSVG(k,FILL[code],code)}`+
-    `<g transform="translate(42 41)"><circle r="14" fill="#fff" stroke="${C.line}" stroke-width="1.6"/><g transform="scale(.235)">${sc[0](code+'b')}</g></g></svg>`;
+    `<g transform="translate(42 41)"><circle r="14" fill="#fffdf8" stroke="${C.line}" stroke-width="1.6"/><g transform="scale(.235)">${sc[0](code+'b')}</g></g></svg>`;
 }
 
 /* ---------- option icons (40x40, textless) ---------- */
@@ -361,7 +361,7 @@ const leafP=(x,y,sc,col)=>`<g transform="translate(${x} ${y}) scale(${sc||1})"><
 const skipI=ic(`<circle cx="20" cy="20" r="13" fill="none" stroke="${C.line}" stroke-width="3" stroke-dasharray="5 4"/>`);
 const bug=(x,y,sc,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${sc||1})"><path d="M-6 -4 l-5 -3 M-6 0 h-6 M-6 4 l-5 3 M6 -4 l5 -3 M6 0 h6 M6 4 l5 3 M-2 -9 l-3 -4 M2 -9 l3 -4" stroke="${C.ink}" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="0" cy="2" rx="7" ry="9" fill="#a8432a"/><circle cx="0" cy="-8" r="3.6" fill="${C.ink}"/><path d="M0 -6 V11" stroke="${C.ink}" stroke-width="1"/><circle cx="-3" cy="2" r="1.4" fill="${C.ink}"/><circle cx="3" cy="5" r="1.4" fill="${C.ink}"/></g>`;
 const shield=(x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc||1})"><path d="M0 -10 L9 -6 V1 Q9 8 0 12 Q-9 8 -9 1 V-6Z" fill="${C.water}"/><path d="M-4 1 l3 3 5 -6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
-const clock=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${C.water}" stroke-width="2"/><path d="M${x} ${y} V${y-r*.6} M${x} ${y} H${x+r*.5}" stroke="${C.ink}" stroke-width="1.8" stroke-linecap="round"/>`;
+const clock=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf8" stroke="${C.water}" stroke-width="2"/><path d="M${x} ${y} V${y-r*.6} M${x} ${y} H${x+r*.5}" stroke="${C.ink}" stroke-width="1.8" stroke-linecap="round"/>`;
 const sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f0b429"/>`+[0,45,90,135,180,225,270,315].map(a=>{const q=a*Math.PI/180;return `<path d="M${f1(x+Math.cos(q)*(r+2))} ${f1(y+Math.sin(q)*(r+2))} L${f1(x+Math.cos(q)*(r+5))} ${f1(y+Math.sin(q)*(r+5))}" stroke="#f0b429" stroke-width="2" stroke-linecap="round"/>`;}).join('');
 const dropP=(x,y,sc,col,line)=>`<g transform="translate(${x} ${y}) scale(${sc||1})"><path d="M0 -12 C-4 -5 -8 -1 -8 4 a8 8 0 0 0 16 0 C8 -1 4 -5 0 -12Z" fill="${col}" stroke="${line||'none'}" stroke-width="1.2"/><ellipse cx="-3" cy="2" rx="1.6" ry="2.6" fill="#fff" opacity=".6"/></g>`;
 const spots=(pts,c)=>pts.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c||'#7a4a2a'}"/>`).join('');
@@ -377,31 +377,31 @@ const OI={
     ic(leafP(18,24,1.1)+`<path d="M30 4 V18 m-5 -5 l5 5 5 -5" stroke="${C.water}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`),
     ic(leafP(18,24,1.1)+`<path d="M6 28 Q14 12 32 10" stroke="${C.oil}" stroke-width="3" fill="none" opacity=".8"/>`+shield(31,28,.8)),
     ic(`<path d="M8 14 a6 6 0 0 1 8 -7 a7 7 0 0 1 13 2 a5 5 0 0 1 2 10 H10 a5 5 0 0 1 -2 -5Z" fill="#b8c9cf"/><path d="M12 22 l-2 4 M20 22 l-2 4 M28 22 l-2 4" stroke="${C.water}" stroke-width="2" stroke-linecap="round"/>`+leafP(20,32,.8)+`<circle cx="21" cy="29" r="2.2" fill="${C.oil}"/>`),
-    ic(`<circle cx="20" cy="12" r="7" fill="#e0b48c"/><path d="M8 38 Q8 22 20 22 Q32 22 32 38Z" fill="${C.water}"/><path d="M14 13 Q20 19 26 13 V16 Q20 22 14 16Z" fill="#fff" stroke="${C.line}" stroke-width="1"/><rect x="13" y="7" width="14" height="3" rx="1.5" fill="${C.ink}" opacity=".6"/>`),
-    ic(sun(11,11,5)+`<rect x="23" y="6" width="8" height="24" rx="4" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/><circle cx="27" cy="31" r="6" fill="${C.warn}" stroke="${C.ink}" stroke-width="1.6"/><rect x="25.5" y="16" width="3" height="14" fill="${C.warn}"/>`),
+    ic(`<circle cx="20" cy="12" r="7" fill="#e0b48c"/><path d="M8 38 Q8 22 20 22 Q32 22 32 38Z" fill="${C.water}"/><path d="M14 13 Q20 19 26 13 V16 Q20 22 14 16Z" fill="#fffdf8" stroke="${C.line}" stroke-width="1"/><rect x="13" y="7" width="14" height="3" rx="1.5" fill="${C.ink}" opacity=".6"/>`),
+    ic(sun(11,11,5)+`<rect x="23" y="6" width="8" height="24" rx="4" fill="#fffdf8" stroke="${C.ink}" stroke-width="1.6"/><circle cx="27" cy="31" r="6" fill="${C.warn}" stroke="${C.ink}" stroke-width="1.6"/><rect x="25.5" y="16" width="3" height="14" fill="${C.warn}"/>`),
     ic(`<path d="M20 38 V24" stroke="${C.leafDark}" stroke-width="2.4"/><circle cx="20" cy="17" r="11" fill="#9cbf3b"/><path d="M14 15 l-2 -2 M20 10 v-3 M26 15 l2 -2 M16 22 l-2 2 M24 22 l2 2" stroke="#6b7420" stroke-width="1.4" stroke-linecap="round"/><circle cx="31" cy="30" r="7" fill="${C.ok}"/><path d="M28 30 l2.4 2.4 4 -4.6" stroke="#fff" stroke-width="2" fill="none"/>`),
-    ic(`<path d="M10 8 H30 L27 36 H13Z" fill="#fff" stroke="${C.ink}" stroke-width="1.8"/><path d="M11.4 18 H28.6 L27 36 H13Z" fill="#cfe7ee"/><path d="M24 14 h4 M24 20 h4 M24 26 h4 M24 32 h3" stroke="${C.water}" stroke-width="1.6"/>`),
+    ic(`<path d="M10 8 H30 L27 36 H13Z" fill="#fffdf8" stroke="${C.ink}" stroke-width="1.8"/><path d="M11.4 18 H28.6 L27 36 H13Z" fill="#cfe7ee"/><path d="M24 14 h4 M24 20 h4 M24 26 h4 M24 32 h3" stroke="${C.water}" stroke-width="1.6"/>`),
     ic(`<path d="M8 12 H32 V32 a4 4 0 0 1 -4 4 H12 a4 4 0 0 1 -4 -4Z" fill="#cfe7ee" stroke="${C.water}" stroke-width="2"/><path d="M14 26 a6 3 0 1 0 12 0" stroke="${C.water}" stroke-width="1.6" fill="none"/><path d="M5 5 L35 35" stroke="${C.warn}" stroke-width="3" stroke-linecap="round"/>`),
     ic(`<rect x="4" y="14" width="16" height="10" rx="2" fill="${C.ink}"/><path d="M20 16 H26 L30 12 V26 L26 22 H20Z" fill="#9aa9a5"/><path d="M31 15 L38 10 M31 19 L39 19 M31 23 L38 28" stroke="#8cc6d4" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="30" r="5" fill="none" stroke="${C.ok}" stroke-width="2"/><path d="M9.6 30 l1.8 1.8 3 -3.4" stroke="${C.ok}" stroke-width="1.6" fill="none"/>`),
     ic(`<circle cx="16" cy="22" r="11" fill="#f0c44c" stroke="${C.oilLine}" stroke-width="2"/><circle cx="25" cy="17" r="11" fill="#f6d36b" stroke="${C.oilLine}" stroke-width="2"/><text x="25" y="20.5" text-anchor="middle" font-size="9" font-weight="800" fill="#7a5210">RM</text>`),
-    ic(`<path d="M4 16 L8 6 H32 L36 16Z" fill="${C.warn}"/><path d="M4 16 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0" fill="#fff" stroke="${C.warn}" stroke-width="1.4"/><rect x="7" y="18" width="26" height="18" fill="#fff" stroke="${C.ink}" stroke-width="1.6"/><rect x="11" y="24" width="7" height="12" fill="${C.water}"/><rect x="22" y="23" width="7" height="6" fill="#cfe7ee" stroke="${C.water}" stroke-width="1"/>`)],
+    ic(`<path d="M4 16 L8 6 H32 L36 16Z" fill="${C.warn}"/><path d="M4 16 q4 4 8 0 q4 4 8 0 q4 4 8 0 q4 4 8 0" fill="#fffdf8" stroke="${C.warn}" stroke-width="1.4"/><rect x="7" y="18" width="26" height="18" fill="#fffdf8" stroke="${C.ink}" stroke-width="1.6"/><rect x="11" y="24" width="7" height="12" fill="${C.water}"/><rect x="22" y="23" width="7" height="6" fill="#cfe7ee" stroke="${C.water}" stroke-width="1"/>`)],
   stages:[ic(`<path d="M20 38 V22" stroke="#7a5a3a" stroke-width="4"/><circle cx="20" cy="15" r="12" fill="${C.leaf}"/><circle cx="12" cy="20" r="7" fill="${C.leafDark}"/><circle cx="28" cy="19" r="7" fill="#6faa69"/>`),
     ic(`<path d="M20 38 V16" stroke="${C.leafDark}" stroke-width="2.6"/><path d="M20 26 Q8 24 6 14 Q18 16 20 24Z" fill="${C.leaf}"/><path d="M20 20 Q30 14 34 4 Q24 6 20 16Z" fill="#c98f6a"/><path d="M20 16 Q16 8 18 2 Q22 8 20 14Z" fill="#e2a782"/>`),
     ic(`<path d="M6 8 Q20 12 34 8" stroke="#7a5a3a" stroke-width="2.6" fill="none"/><path d="M12 10 V16 M26 10 V20" stroke="#7a5a3a" stroke-width="1.4"/>`+[0,72,144,216,288].map(a=>{const q=a*Math.PI/180;return `<ellipse cx="${f1(12+Math.cos(q)*4)}" cy="${f1(21+Math.sin(q)*4)}" rx="3" ry="2.2" transform="rotate(${a} ${f1(12+Math.cos(q)*4)} ${f1(21+Math.sin(q)*4)})" fill="#f7f1d8" stroke="#d9c98c" stroke-width=".8"/>`;}).join('')+`<circle cx="12" cy="21" r="2" fill="#e0b13a"/><circle cx="26" cy="27" r="7" fill="#9cbf3b"/><path d="M21 25 l-2 -1 M26 20 v-2 M31 25 l2 -1" stroke="#6b7420" stroke-width="1.2"/>`)],
-  stores:[ic(`<path d="M4 18 L20 6 L36 18" stroke="${C.water}" stroke-width="3" fill="none" stroke-linejoin="round"/><rect x="8" y="17" width="24" height="19" fill="#fff" stroke="${C.water}" stroke-width="2"/><path d="M20 21 V33 M14.8 24 L25.2 30 M25.2 24 L14.8 30" stroke="#5aa9c4" stroke-width="2" stroke-linecap="round"/>`),
+  stores:[ic(`<path d="M4 18 L20 6 L36 18" stroke="${C.water}" stroke-width="3" fill="none" stroke-linejoin="round"/><rect x="8" y="17" width="24" height="19" fill="#fffdf8" stroke="${C.water}" stroke-width="2"/><path d="M20 21 V33 M14.8 24 L25.2 30 M25.2 24 L14.8 30" stroke="#5aa9c4" stroke-width="2" stroke-linecap="round"/>`),
     ic(sun(31,8,4)+`<path d="M2 18 L20 10 L38 18" fill="#b9c2c4" stroke="#7d878a" stroke-width="1.6"/><path d="M6 17 V36 H34 V17" fill="#e8ecec" stroke="#7d878a" stroke-width="1.6"/><path d="M14 30 q2 -3 0 -6 q-2 -3 0 -6 M20 30 q2 -3 0 -6 q-2 -3 0 -6 M26 30 q2 -3 0 -6 q-2 -3 0 -6" stroke="${C.warn}" stroke-width="1.6" fill="none"/>`),
-    ic(sun(28,10,6)+`<rect x="7" y="17" width="6" height="4" fill="${C.water}"/><rect x="4" y="20" width="12" height="16" rx="3" fill="#fff" stroke="${C.line}" stroke-width="1.6"/><rect x="5.5" y="26" width="9" height="8.5" rx="2" fill="${C.oil}"/><path d="M18 36 H38" stroke="#c9b48f" stroke-width="3"/>`)],
-  ages:[1,2,3].map(n=>ic([...Array(n)].map((_,i)=>`<g transform="translate(${10-(n-1)*3+i*6} ${6+i*3})"><rect width="18" height="20" rx="2" fill="#fff" stroke="${C.water}" stroke-width="1.6"/><rect width="18" height="5" rx="2" fill="${i===n-1?C.warn:C.water}"/></g>`).join('')))
+    ic(sun(28,10,6)+`<rect x="7" y="17" width="6" height="4" fill="${C.water}"/><rect x="4" y="20" width="12" height="16" rx="3" fill="#fffdf8" stroke="${C.line}" stroke-width="1.6"/><rect x="5.5" y="26" width="9" height="8.5" rx="2" fill="${C.oil}"/><path d="M18 36 H38" stroke="#c9b48f" stroke-width="3"/>`)],
+  ages:[1,2,3].map(n=>ic([...Array(n)].map((_,i)=>`<g transform="translate(${10-(n-1)*3+i*6} ${6+i*3})"><rect width="18" height="20" rx="2" fill="#fffdf8" stroke="${C.water}" stroke-width="1.6"/><rect width="18" height="5" rx="2" fill="${i===n-1?C.warn:C.water}"/></g>`).join('')))
 };
-const MIXI={cond:ic(`<rect x="14" y="4" width="10" height="5" rx="1.5" fill="${C.water}"/><rect x="10" y="9" width="18" height="27" rx="4" fill="#fff" stroke="${C.line}" stroke-width="1.6"/><rect x="12" y="18" width="14" height="16" rx="2" fill="#d6ecf1"/><circle cx="30" cy="28" r="7" fill="#fff" stroke="${C.warn}" stroke-width="1.6"/><text x="30" y="31" text-anchor="middle" font-size="7" font-weight="800" fill="${C.warn}">Ca</text><path d="M25 33 L35 23" stroke="${C.warn}" stroke-width="1.6"/>`),
-  adj:ic(`<rect x="17" y="2" width="8" height="8" rx="4" fill="${C.warn}"/><path d="M18 10 H24 L22.5 28 H19.5Z" fill="#fff" stroke="${C.ink}" stroke-width="1.4"/>`+dropP(21,35,.42,'#7fb27a')),
+const MIXI={cond:ic(`<rect x="14" y="4" width="10" height="5" rx="1.5" fill="${C.water}"/><rect x="10" y="9" width="18" height="27" rx="4" fill="#fffdf8" stroke="${C.line}" stroke-width="1.6"/><rect x="12" y="18" width="14" height="16" rx="2" fill="#d6ecf1"/><circle cx="30" cy="28" r="7" fill="#fffdf8" stroke="${C.warn}" stroke-width="1.6"/><text x="30" y="31" text-anchor="middle" font-size="7" font-weight="800" fill="${C.warn}">Ca</text><path d="M25 33 L35 23" stroke="${C.warn}" stroke-width="1.6"/>`),
+  adj:ic(`<rect x="17" y="2" width="8" height="8" rx="4" fill="${C.warn}"/><path d="M18 10 H24 L22.5 28 H19.5Z" fill="#fffdf8" stroke="${C.ink}" stroke-width="1.4"/>`+dropP(21,35,.42,'#7fb27a')),
   foliar:ic(leafP(20,20,1.1)+[[14,22],[20,17],[25,13],[18,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#e0e8f0" stroke="#8aa0b4" stroke-width=".8"/>`).join('')),
   oil:ic(dropP(20,22,1.25,C.oil,C.oilLine)),
-  humic:ic(`<rect x="15" y="4" width="10" height="5" rx="1.5" fill="${C.ink}"/><rect x="11" y="9" width="18" height="27" rx="4" fill="#fff" stroke="${C.line}" stroke-width="1.6"/><rect x="13" y="16" width="14" height="18" rx="2" fill="#5c3b1e"/>`),
+  humic:ic(`<rect x="15" y="4" width="10" height="5" rx="1.5" fill="${C.ink}"/><rect x="11" y="9" width="18" height="27" rx="4" fill="#fffdf8" stroke="${C.line}" stroke-width="1.6"/><rect x="13" y="16" width="14" height="18" rx="2" fill="#5c3b1e"/>`),
   faa:ic(`<path d="M6 20 Q16 8 28 20 Q16 32 6 20Z" fill="#8aa6b4"/><path d="M28 20 L36 13 V27Z" fill="#8aa6b4"/><circle cx="12" cy="18" r="1.6" fill="${C.ink}"/><path d="M16 14 q3 6 0 12" stroke="#fff" stroke-width="1.2" fill="none"/>`),
   neem:ic(`<path d="M6 34 Q20 20 34 6" stroke="${C.leafDark}" stroke-width="1.8" fill="none"/>`+[[10,30,-40],[16,24,-40],[22,18,-40],[28,12,-40]].map(([x,y,r])=>`<ellipse cx="${x-4}" cy="${y-4}" rx="5" ry="2" transform="rotate(${r+90} ${x-4} ${y-4})" fill="${C.leaf}"/><ellipse cx="${x+4}" cy="${y+4}" rx="5" ry="2" transform="rotate(${r+90} ${x+4} ${y+4})" fill="${C.leaf}"/>`).join('')),
   orange:ic(`<circle cx="20" cy="23" r="13" fill="#f0952a"/><circle cx="16" cy="19" r="3" fill="#fff" opacity=".35"/><path d="M20 10 Q24 4 30 6 Q26 12 20 10Z" fill="${C.leaf}"/>`),
-  dish:ic(`<rect x="13" y="4" width="8" height="6" rx="1.5" fill="${C.ink}"/><path d="M11 10 H23 L26 36 H8Z" fill="#9fd36a" stroke="${C.ink}" stroke-width="1.4"/><circle cx="30" cy="10" r="4" fill="#fff" stroke="#8cc6d4"/><circle cx="34" cy="18" r="3" fill="#fff" stroke="#8cc6d4"/><circle cx="28" cy="20" r="2.4" fill="#fff" stroke="#8cc6d4"/>`)};
+  dish:ic(`<rect x="13" y="4" width="8" height="6" rx="1.5" fill="${C.ink}"/><path d="M11 10 H23 L26 36 H8Z" fill="#9fd36a" stroke="${C.ink}" stroke-width="1.4"/><circle cx="30" cy="10" r="4" fill="#fffdf8" stroke="#8cc6d4"/><circle cx="34" cy="18" r="3" fill="#fffdf8" stroke="#8cc6d4"/><circle cx="28" cy="20" r="2.4" fill="#fffdf8" stroke="#8cc6d4"/>`)};
 function addIcon(el,svg,stack){ if(!el||!svg||el.querySelector('.oicon,.hicon')) return;
   const wrap=document.createElement('span'); wrap.innerHTML=svg; const node=wrap.firstChild;
   if(el.tagName==='LABEL'){ const inp=el.querySelector('input'); inp?inp.after(node):el.prepend(node); el.classList.add('hasicon'); }
@@ -423,8 +423,8 @@ function decorateSci(){
     if(oc.includes("bottleSet('store'")) decorateSeg(seg,OI.stores); else if(oc.includes("bottleSet('age'")) decorateSeg(seg,OI.ages); });
 }
 function emptyArt(kind){
-  if(kind==='pick') return `<svg class="emptyart" width="96" height="72" viewBox="0 0 96 72" aria-hidden="true"><rect x="20" y="6" width="56" height="62" rx="6" fill="#fff" stroke="${C.line}" stroke-width="2"/><rect x="36" y="2" width="24" height="9" rx="3" fill="${C.water}"/>`+[0,1,2].map(i=>`<rect x="28" y="${20+i*15}" width="9" height="9" rx="2" fill="${i===0?C.water:'#fff'}" stroke="${C.water}" stroke-width="1.6"/>${i===0?'<path d="M30 '+(24.5)+' l2 2 3.4 -4" stroke="#fff" stroke-width="1.6" fill="none"/>':''}<rect x="42" y="${22+i*15}" width="${26-i*6}" height="4" rx="2" fill="${C.line}"/>`).join('')+`</svg>`;
-  return `<svg class="emptyart" width="96" height="72" viewBox="0 0 96 72" aria-hidden="true"><path d="M24 14 H72 V60 a6 6 0 0 1 -6 6 H30 a6 6 0 0 1 -6 -6Z" fill="#fff" stroke="${C.water}" stroke-width="2.6"/><path d="M20 14 H76" stroke="${C.water}" stroke-width="3.4" stroke-linecap="round"/><path d="M26 50 H70 V60 a4 4 0 0 1 -4 4 H30 a4 4 0 0 1 -4 -4Z" fill="#cfe7ee"/><path d="M48 24 v14 m-6 -6 l6 6 6 -6" stroke="${C.oil}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if(kind==='pick') return `<svg class="emptyart" width="96" height="72" viewBox="0 0 96 72" aria-hidden="true"><rect x="20" y="6" width="56" height="62" rx="6" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><rect x="36" y="2" width="24" height="9" rx="3" fill="${C.water}"/>`+[0,1,2].map(i=>`<rect x="28" y="${20+i*15}" width="9" height="9" rx="2" fill="${i===0?C.water:'#fff'}" stroke="${C.water}" stroke-width="1.6"/>${i===0?'<path d="M30 '+(24.5)+' l2 2 3.4 -4" stroke="#fff" stroke-width="1.6" fill="none"/>':''}<rect x="42" y="${22+i*15}" width="${26-i*6}" height="4" rx="2" fill="${C.line}"/>`).join('')+`</svg>`;
+  return `<svg class="emptyart" width="96" height="72" viewBox="0 0 96 72" aria-hidden="true"><path d="M24 14 H72 V60 a6 6 0 0 1 -6 6 H30 a6 6 0 0 1 -6 -6Z" fill="#fffdf8" stroke="${C.water}" stroke-width="2.6"/><path d="M20 14 H76" stroke="${C.water}" stroke-width="3.4" stroke-linecap="round"/><path d="M26 50 H70 V60 a4 4 0 0 1 -4 4 H30 a4 4 0 0 1 -4 -4Z" fill="#cfe7ee"/><path d="M48 24 v14 m-6 -6 l6 6 6 -6" stroke="${C.oil}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 Object.assign(window,{decoratePick,decorateMix,decorateSci,emptyArt,headIcon,microHTML,microThumb,stepIcon,bottleIcon,sprayerIcon,decorateSprayers,sciFigure,renderHeroes,grpIcon});

@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="FormuLab 剂型通">
 <style>
 :root{
-  --bg:#f3f6f5; --panel:#ffffff; --ink:#10241f; --muted:#4a5f5a; --soft:#2f4640; --line:#d8e0dd;
+  --bg:#efebe2; --panel:#fbf9f4; --ink:#10241f; --muted:#4a5f5a; --soft:#2f4640; --line:#e2dccf;
   --water:#1b5e6e; --water-soft:#dceef2; --oil:#c98a1b; --oil-soft:#fbefd6;
   --powder:#8a8578; --powder-soft:#ebe8e0; --ok:#2e7d4f; --warn:#b8471b; --warn-soft:#fbe6dc;
   --r:12px;
@@ -76,7 +76,7 @@ ul.con li::before{content:"✗";color:var(--warn)}
 
 /* segmented buttons */
 .seg{display:grid;gap:6px;margin-bottom:4px}
-.seg button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:10px 8px;font-size:0.94rem;font-weight:600;line-height:1.3;text-align:center;min-height:38px}
+.seg button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:10px 8px;font-size:0.94rem;font-weight:600;line-height:1.3;text-align:center;min-height:38px}
 .seg button.on{background:var(--water-soft);border-color:var(--water);color:var(--water);font-weight:800}
 .seg.multi button{text-align:left;padding:10px 12px}
 .seg.codes button{padding:7px 2px;font-size:0.867rem;font-weight:600;letter-spacing:.3px}
@@ -92,20 +92,20 @@ ul.con li::before{content:"✗";color:var(--warn)}
 .cmptable th:first-child,.cmptable td:first-child{width:34%}
 .cmptable td.win{background:#dff3e6;font-weight:800}
 .cmptable .dots{font-size:0.9rem}
-.rc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.rc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--panel)}
 .rc-h{font-weight:800;font-size:1rem;color:var(--water);margin-bottom:4px}
 .rc-k{display:block;font-size:0.85rem;font-weight:700;color:var(--soft);margin-top:6px}
 .rc-v{font-size:0.94rem}
 .about{margin-top:14px;text-align:center}
 .about .in{padding:4px 12px 14px}
-.about .qr{display:block;width:min(220px,60vw);margin:0 auto 8px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.about .qr{display:block;width:min(220px,60vw);margin:0 auto 8px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .about .qr svg{width:100%;height:auto;display:block}
 .about .lnk{font-size:0.9rem;margin:6px 0 10px}
 .about .lnk a{color:var(--water);font-weight:700;word-break:break-all}
 .about .row2{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
 .about .cred{margin-top:12px;font-size:0.94rem;text-align:left;border-top:1px solid var(--line);padding-top:10px}
 .grp{font-size:0.9rem;font-weight:800;color:var(--water);margin:8px 0 6px;letter-spacing:.02em}
-.qty{margin-left:auto;border:1px solid var(--water);background:#fff;color:var(--water);border-radius:6px;padding:2px 8px;font-size:0.85rem;font-weight:800;white-space:nowrap}
+.qty{margin-left:auto;border:1px solid var(--water);background:var(--panel);color:var(--water);border-radius:6px;padding:2px 8px;font-size:0.85rem;font-weight:800;white-space:nowrap}
 .seg-name{font-size:0.85rem;color:var(--soft);margin:2px 0 6px}
 .calc label.opt{display:flex;font-size:0.9rem;color:var(--ink);margin-top:0}
 /* settings block (chooser / mix) */
@@ -113,7 +113,7 @@ ul.con li::before{content:"✗";color:var(--warn)}
 .settings h3{margin:0 0 8px;font-size:0.967rem;font-weight:700}
 .settings .hrow{display:flex;align-items:center;justify-content:space-between}
 .settings .hrow h3{margin:0}
-.btn-clear{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:0.85rem;color:var(--muted)}
+.btn-clear{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 10px;font-size:0.85rem;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 @media (max-width:479px){.grid2{grid-template-columns:minmax(0,1fr);gap:5px}}
 @media (max-width:640px){html.xl .grid2{grid-template-columns:minmax(0,1fr)}}
@@ -126,10 +126,10 @@ label.opt>span{min-width:0;flex:1 1 auto;hyphens:auto;-webkit-hyphens:auto;overf
 main{overflow-x:clip}
 label.opt>span>b{white-space:nowrap}
 label.opt svg.inl{width:22px;height:22px;vertical-align:-6px;margin:0 4px 0 0}
-label.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:0.94rem;background:#fff}
+label.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:0.94rem;background:var(--panel)}
 label.opt input{width:18px;height:18px;margin:0;accent-color:var(--water)}
 label.opt.on{border-color:var(--water);background:var(--water-soft)}
-select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;font:inherit;font-size:1.067rem}
+select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--panel);font:inherit;font-size:1.067rem}
 .rank{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:8px;display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center}
 .rank.top{border-color:var(--water);box-shadow:0 0 0 2px var(--water-soft)}
 .rank .n{font-weight:800;font-size:1.2rem}
@@ -168,25 +168,25 @@ th{background:var(--bg);font-weight:600}
 .calc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0 12px}
 .calc h4{margin:0 0 8px;font-size:1.0rem}
 .calc .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.calc .col{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px}
+.calc .col{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
 .calc .col b{display:block;margin-bottom:6px}
 .calc .flbl,.calc label{display:block;font-size:0.85rem;color:var(--soft);font-weight:600;margin-top:6px}
-.calc input,.calc select{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit;font-size:1.067rem;background:#fff}
+.calc input,.calc select{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit;font-size:1.067rem;background:var(--panel)}
 .calc .u{display:grid;grid-template-columns:1fr;gap:4px}
 .calc .u.rate{grid-template-columns:1fr}
 .calc .u select{padding:7px 4px}
 .calc .presets{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.calc .presets button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;font-size:0.85rem}
+.calc .presets button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 8px;font-size:0.85rem}
 .calc .presets button.on{background:var(--water);color:#fff;border-color:var(--water)}
 .calc>.flbl,.calc>label{display:block;font-size:0.85rem;color:var(--muted);margin-top:6px}
-.calc>select{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit;background:#fff}
+.calc>select{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit;background:var(--panel)}
 .calc .tank{margin-top:8px}
 .calc .tank .flbl,.calc .tank label{display:inline-block;margin:0 8px 0 0}
 .calc .tank input{width:90px}
-.calc table{margin-top:10px;background:#fff}
+.calc table{margin-top:10px;background:var(--panel)}
 .calc .verdict{margin-top:10px}
 /* illustrations */
-.hero{margin:0 0 10px;background:linear-gradient(180deg,#e7f1f3,#f3f6f5);border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 0;overflow:hidden}
+.hero{margin:0 0 10px;background:linear-gradient(180deg,#e9efe9,#efebe2);border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 0;overflow:hidden}
 .hero svg{display:block;width:100%;height:auto;max-height:110px}
 .micro{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;padding:12px 0 4px;text-align:center}
 .micro figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -223,7 +223,7 @@ label.opt .oicon,label.opt .hicon{flex:0 0 auto;margin:-4px 0}
 #langPick.on{display:flex}
 #langPick svg{width:110px;height:110px;margin-bottom:6px}
 #langPick h1{margin:0;font-size:1.6rem}
-#langPick button{width:min(280px,80vw);background:#fff;color:var(--water);border:0;border-radius:10px;padding:14px;font-size:1.2rem;font-weight:600}
+#langPick button{width:min(280px,80vw);background:var(--panel);color:var(--water);border:0;border-radius:10px;padding:14px;font-size:1.2rem;font-weight:600}
 #langPick .hint{opacity:.75;font-size:0.867rem;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 button:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-offset:2px}
@@ -249,7 +249,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--oil);outline-o
   <section id="v-lib" class="view on">
     <div class="hero" data-hero="lib"></div>
     <p class="lead" data-t="libLead"></p>
-    <input id="libSearch" name="libSearch" type="search" placeholder="" aria-label="search" oninput="libQ=this.value;renderLib()" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:1.067rem;margin-bottom:8px;background:#fff">
+    <input id="libSearch" name="libSearch" type="search" placeholder="" aria-label="search" oninput="libQ=this.value;renderLib()" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;font-size:1.067rem;margin-bottom:8px;background:var(--panel)">
     <div class="seg" id="libFilters" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px"></div>
     <div id="libList"></div>
   </section>
@@ -765,7 +765,7 @@ function jar(type,size){
 const JAR3 = {zh:['溶液','乳液','悬浮液'],en:['Solution','Emulsion','Suspension'],ms:['Larutan','Emulsi','Ampaian']};
 
 /* ---------- text size ---------- */
-const APP_VER='v76';
+const APP_VER='v77';
 const SPRAYER_ORDER=[3,0,1,2];
 const SIZES=[18,20,22]; const SIZE_LABEL=['Aa','Aa+','Aa++'];
 function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); document.documentElement.classList.toggle('lg',i>=1); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }
