@@ -765,7 +765,7 @@ function jar(type,size){
 const JAR3 = {zh:['溶液','乳液','悬浮液'],en:['Solution','Emulsion','Suspension'],ms:['Larutan','Emulsi','Ampaian']};
 
 /* ---------- text size ---------- */
-const APP_VER='v77';
+const APP_VER='v78';
 const SPRAYER_ORDER=[3,0,1,2];
 const SIZES=[18,20,22]; const SIZE_LABEL=['Aa','Aa+','Aa++'];
 function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); document.documentElement.classList.toggle('lg',i>=1); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }

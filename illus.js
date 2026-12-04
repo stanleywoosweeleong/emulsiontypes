@@ -8,19 +8,19 @@ const C={water:'#1b5e6e',waterBg:'#e3f0f3',waterSoft:'#dceef2',oil:'#e9b04a',oil
 /* ---------- labels ---------- */
 const IL={
 zh:{bottle:'瓶里',tank:'兑水后（药桶里）',tankOil:'兑油后',sprayed:'喷出去',field:'施用后',water:'+ 水',oil:'+ 油',none:'不稀释',dry:'直接撒',seed:'拌种',
-  leg:{oil:'油滴（含药）',wdrop:'水滴',part:'固体药粒',cap:'微囊',dis:'已溶在水里的药',disA:'溶在溶剂里的药',gran:'颗粒',pow:'粉末',fine:'析出的细晶'},
+  seedOn:'种子上',leg:{oilc:'油滴（载体油，不含药）',oil:'油滴（含药）',wdrop:'水滴',part:'固体药粒',cap:'微囊',dis:'已溶在水里的药',disA:'溶在溶剂里的药',gran:'颗粒',pow:'粉末',fine:'析出的细晶'},
   emu:['油 + 水','用力摇','几分钟后','加乳化剂'],surf:['润湿剂','分散剂','乳化剂'],head:'亲水头',tail:'亲油尾',
   settle:'同样时间内的沉降',speed:'沉降速度',water3:['硬水','pH','水温'],hard:'钙镁离子抢走助剂',phGood:'最稳定',cold:'常温',hot:'>30°C',
   cov:['雾滴太粗：漏喷','细雾均匀：最好','喷到流：浪费'],drone:['地面喷雾','无人机'],same:'同样克数的有效成分',conc:'桶里浓 25 倍',
   jar:['1 L 实际用水','按顺序加','静置 15 分钟','通过 / 不通过'],load:'倒进药桶的有效成分一样多'},
 en:{bottle:'In the bottle',tank:'In the spray tank',tankOil:'Diluted in oil',sprayed:'As sprayed',field:'In the field',water:'+ water',oil:'+ oil',none:'undiluted',dry:'applied dry',seed:'on seed',
-  leg:{oil:'oil droplet carrying active',wdrop:'water droplet',part:'solid active particle',cap:'microcapsule',dis:'active dissolved in water',disA:'active dissolved in solvent',gran:'granule',pow:'powder',fine:'fine crystals forming'},
+  seedOn:'On the seed',leg:{oilc:'oil droplet (carrier oil, no active)',oil:'oil droplet carrying active',wdrop:'water droplet',part:'solid active particle',cap:'microcapsule',dis:'active dissolved in water',disA:'active dissolved in solvent',gran:'granule',pow:'powder',fine:'fine crystals forming'},
   emu:['Oil + water','Shake hard','Minutes later','With emulsifier'],surf:['Wetter','Dispersant','Emulsifier'],head:'water-loving head',tail:'oil-loving tail',
   settle:'Settled in the same time',speed:'settling speed',water3:['Hard water','pH','Temperature'],hard:'Ca and Mg grab the surfactants',phGood:'most stable',cold:'ambient',hot:'>30°C',
   cov:['Too coarse: gaps','Fine and even: best','Run-off: wasted'],drone:['Ground spray','Drone'],same:'Same grams of active',conc:'25× stronger in the tank',
   jar:['1 L your water','Add in order','Stand 15 min','Pass / fail'],load:'Same active goes into the tank'},
 ms:{bottle:'Dalam botol',tank:'Dalam tangki semburan',tankOil:'Dicairkan dalam minyak',sprayed:'Semasa disembur',field:'Di ladang',water:'+ air',oil:'+ minyak',none:'tanpa cair',dry:'tabur kering',seed:'salut benih',
-  leg:{oil:'titisan minyak berisi bahan aktif',wdrop:'titisan air',part:'zarah pepejal bahan aktif',cap:'mikrokapsul',dis:'bahan aktif larut dalam air',disA:'bahan aktif larut dalam pelarut',gran:'butiran',pow:'serbuk',fine:'hablur halus terbentuk'},
+  seedOn:'Pada benih',leg:{oilc:'titisan minyak pembawa (tanpa bahan aktif)',oil:'titisan minyak berisi bahan aktif',wdrop:'titisan air',part:'zarah pepejal bahan aktif',cap:'mikrokapsul',dis:'bahan aktif larut dalam air',disA:'bahan aktif larut dalam pelarut',gran:'butiran',pow:'serbuk',fine:'hablur halus terbentuk'},
   emu:['Minyak + air','Goncang kuat','Beberapa minit kemudian','Dengan pengemulsi'],surf:['Pembasah','Penyebar','Pengemulsi'],head:'kepala suka air',tail:'ekor suka minyak',
   settle:'Mendap dalam masa yang sama',speed:'kelajuan mendap',water3:['Air keras','pH','Suhu'],hard:'Ca dan Mg merampas surfaktan',phGood:'paling stabil',cold:'suhu bilik',hot:'>30°C',
   cov:['Terlalu kasar: tompok','Halus dan sekata: terbaik','Meleleh: membazir'],drone:['Semburan darat','Dron'],same:'Gram bahan aktif yang sama',conc:'25× lebih pekat dalam tangki',
@@ -37,6 +37,7 @@ const f1=n=>Math.round(n*10)/10;
 /* ---------- primitives ---------- */
 const P={
   oil:(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${C.oil}" stroke="${C.oilLine}" stroke-width="${r>3?1:.6}"/>`+(r>3.2?`<circle cx="${f1(x-r*.35)}" cy="${f1(y-r*.35)}" r="${f1(r*.28)}" fill="#fff" opacity=".65"/>`:''),
+  oilc:(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#f8e7b8" stroke="#d9b866" stroke-width="1" stroke-dasharray="2 1.5"/>`,
   wdrop:(x,y,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="#a9d6e2" stroke="${C.water}" stroke-width=".9"/><circle cx="${f1(x-r*.35)}" cy="${f1(y-r*.35)}" r="${f1(r*.28)}" fill="#fff" opacity=".75"/>`,
   part:(x,y,r,R)=>{ const n=5+Math.floor(R()*3), a0=R()*6.28; let d=''; for(let i=0;i<n;i++){ const a=a0+i*6.283/n, rr=r*(.7+R()*.35); d+=(i?'L':'M')+f1(x+Math.cos(a)*rr)+' '+f1(y+Math.sin(a)*rr); }
     return `<path d="${d}Z" fill="${C.part}" stroke="${C.partLine}" stroke-width=".8" stroke-linejoin="round"/>`; },
@@ -93,24 +94,24 @@ const SP={ /* code: [bottle scene, tank scene, via, legend keys] */
   EC:[SC.fluid(C.solvent,[['disA',55,1,1]]),SC.fluid(C.milk,[['oil',15,4,7]]),'water',['disA','oil']],
   EW:[SC.fluid(C.waterBg,[['oil',22,5,8]]),SC.fluid(C.waterBg,[['oil',9,5,8]]),'water',['oil']],
   ME:[SC.fluid(C.waterBg,[['oil',70,1.4,2.4]]),SC.fluid(C.waterBg,[['oil',28,1.4,2.4]]),'water',['oil']],
-  SC:[SC.fluid(C.waterBg,[['part',24,5,8]]),SC.fluid(C.waterBg,[['part',10,5,8]]),'water',['part']],
-  SE:[SC.fluid(C.waterBg,[['part',11,5,8],['oil',11,5,7]]),SC.fluid(C.waterBg,[['part',5,5,8],['oil',5,5,7]]),'water',['part','oil']],
-  OD:[SC.fluid(C.oilBg,[['part',22,5,8]]),SC.fluid(C.waterBg,[['part',8,5,8],['oil',8,4,6]]),'water',['part','oil']],
+  SC:[SC.fluid(C.waterBg,[['part',40,2.6,4]]),SC.fluid(C.waterBg,[['part',16,2.6,4]]),'water',['part']],
+  SE:[SC.fluid(C.waterBg,[['part',18,2.6,4],['oil',11,5,7]]),SC.fluid(C.waterBg,[['part',8,2.6,4],['oil',5,5,7]]),'water',['part','oil']],
+  OD:[SC.fluid(C.oilBg,[['part',38,2.6,4]]),SC.fluid(C.waterBg,[['part',14,2.6,4],['oilc',8,4,7]]),'water',['part','oilc']],
   CS:[SC.fluid(C.waterBg,[['cap',14,7,9]]),SC.fluid(C.waterBg,[['cap',6,7,9]]),'water',['cap']],
-  ZC:[SC.fluid(C.waterBg,[['cap',8,7,9],['part',10,4,6]]),SC.fluid(C.waterBg,[['cap',4,7,9],['part',5,4,6]]),'water',['cap','part']],
+  ZC:[SC.fluid(C.waterBg,[['cap',8,7,9],['part',16,2.6,4]]),SC.fluid(C.waterBg,[['cap',4,7,9],['part',7,2.6,4]]),'water',['cap','part']],
   ZW:[SC.fluid(C.waterBg,[['cap',8,7,9],['oil',10,4,6]]),SC.fluid(C.waterBg,[['cap',4,7,9],['oil',5,4,6]]),'water',['cap','oil']],
-  ZE:[SC.fluid(C.waterBg,[['cap',6,7,9],['oil',7,4,6],['part',7,4,6]]),SC.fluid(C.waterBg,[['cap',3,7,9],['oil',4,4,6],['part',4,4,6]]),'water',['cap','oil','part']],
+  ZE:[SC.fluid(C.waterBg,[['cap',6,7,9],['oil',7,4,6],['part',12,2.6,4]]),SC.fluid(C.waterBg,[['cap',3,7,9],['oil',4,4,6],['part',6,2.6,4]]),'water',['cap','oil','part']],
   EO:[SC.fluid(C.oilBg,[['wdrop',16,5,8]]),SC.fluid(C.milk,[['oil',13,4,7]]),'water',['wdrop','oil']],
   EG:[SC.grans(),SC.fluid(C.milk,[['oil',13,4,7]]),'water',['gran','oil']],
   EP:[SC.pile('#eae4d2','#c7bda3'),SC.fluid(C.milk,[['oil',13,4,7]]),'water',['pow','oil']],
   ES:[SC.fluid(C.waterBg,[['oil',18,5,8]]),SC.seeds(),'seed',['oil']],
   OL:[SC.fluid(C.oilBg,[['disA',60,1,1]]),SC.fluid('#fbefd2',[['disA',22,1,1]]),'oil',['disA']],
-  OF:[SC.fluid(C.oilBg,[['part',22,5,8]]),SC.fluid('#fbefd2',[['part',9,5,8]]),'oil',['part']],
+  OF:[SC.fluid(C.oilBg,[['part',38,2.6,4]]),SC.fluid('#fbefd2',[['part',15,2.6,4]]),'oil',['part']],
   UL:[SC.fluid(C.oilBg,[['disA',70,1,1]]),SC.mist(),'none',['disA','oil']],
   SL:[SC.fluid(C.waterSoft,[['dis',70,1,1]]),SC.fluid(C.waterBg,[['dis',24,1,1]]),'water',['dis']],
-  DC:[SC.fluid('#f4ecd8',[['disA',60,1,1]]),SC.fluid(C.waterBg,[['fine',40,2,2],['oil',5,2,3]]),'water',['disA','fine']],
-  WP:[SC.pile('#e2ddd0',C.part),SC.fluid(C.waterBg,[['part',14,3,8]]),'water',['pow','part']],
-  WG:[SC.grans(),SC.fluid(C.waterBg,[['part',11,5,8]]),'water',['gran','part']],
+  DC:[SC.fluid('#f4ecd8',[['disA',60,1,1]]),SC.fluid(C.waterBg,[['fine',45,2,2]]),'water',['disA','fine']],
+  WP:[SC.pile('#e2ddd0',C.part),SC.fluid(C.waterBg,[['part',10,5.5,10]]),'water',['pow','part']],
+  WG:[SC.grans(),SC.fluid(C.waterBg,[['part',10,5,9.5]]),'water',['gran','part']],
   SP:[SC.pile('#e6eef0','#9fbec6'),SC.fluid(C.waterBg,[['dis',26,1,1]]),'water',['pow','dis']],
   SG:[SC.grans(),SC.fluid(C.waterBg,[['dis',26,1,1]]),'water',['gran','dis']],
   DP:[SC.pile('#e2ddd0',C.part),SC.dust(),'dry',['pow']],
@@ -118,7 +119,7 @@ const SP={ /* code: [bottle scene, tank scene, via, legend keys] */
 };
 function legendIcon(k){
   const R=rng(k);
-  const body={oil:P.oil(0,0,6),wdrop:P.wdrop(0,0,6),part:P.part(0,0,6,R),cap:P.cap(0,0,6.5),dis:`<circle r="7" fill="${C.waterSoft}"/>`+P.dis(-2.5,-1)+P.dis(2.5,1.5)+P.dis(0,-3.5)+P.dis(-1,3),
+  const body={oilc:P.oilc(0,0,6),oil:P.oil(0,0,6),wdrop:P.wdrop(0,0,6),part:P.part(0,0,6,R),cap:P.cap(0,0,6.5),dis:`<circle r="7" fill="${C.waterSoft}"/>`+P.dis(-2.5,-1)+P.dis(2.5,1.5)+P.dis(0,-3.5)+P.dis(-1,3),
     disA:`<circle r="7" fill="${C.solvent}"/>`+P.disA(-2.5,-1)+P.disA(2.5,1.5)+P.disA(0,-3.5)+P.disA(-1,3),gran:P.gran(0,0,6.5,R),
     pow:`<path d="M-8 6 Q0 -6 8 6Z" fill="#e2ddd0"/>`+P.dis(-2,3,0,0,C.part)+P.dis(2,2,0,0,C.part)+P.dis(0,0,0,0,C.part),fine:P.part(-3,-2,2,R)+P.part(3,1,2,R)+P.part(-1,4,2,R)}[k];
   return `<svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden="true">${body}</svg>`;
@@ -132,7 +133,7 @@ function microHTML(code){
   const s=SP[code]; if(!s) return '';
   const L=T(); const [b,tk,via,leg]=s;
   const viaL={water:L.water,oil:L.oil,none:L.none,dry:L.dry,seed:L.seed}[via];
-  const tankL=via==='oil'?L.tankOil:via==='none'?L.sprayed:via==='water'?L.tank:L.field;
+  const tankL=via==='oil'?L.tankOil:via==='none'?L.sprayed:via==='water'?L.tank:via==='seed'?L.seedOn:L.field;
   return `<div class="micro"><figure>${lensSVG(code+'b',b)}<figcaption>${L.bottle}</figcaption></figure>`+
     `<div class="mvia">${viaSVG(via)}<span>${viaL}</span></div>`+
     `<figure>${lensSVG(code+'t',tk)}<figcaption>${tankL}</figcaption></figure></div>`+
@@ -258,7 +259,7 @@ const SCI={
   b+=`<rect x="4" y="6" width="104" height="84" rx="8" fill="${C.waterBg}"/>`+P.oil(40,40,12)+P.oil(70,58,10)+[[22,24,'Ca'],[60,22,'Mg'],[88,34,'Ca'],[30,70,'Mg'],[90,78,'Ca']].map(([x,y,s])=>`<circle cx="${x}" cy="${y}" r="9" fill="#fffdf8" stroke="${C.warn}" stroke-width="1.6"/>`+txt(x,y+3.5,s,{fs:8.5,c:C.warn})).join('');
   const sc=['#d9534f','#e8893a','#f0c419','#9acd32','#4caf50','#2e9e8f','#2a7fb8','#3f51b5','#6a3fa0'];
   sc.forEach((c,i)=>{ b+=`<rect x="${124+i*12}" y="34" width="12" height="22" fill="${c}"/>`; });
-  b+=`<rect x="${124+3.5*12-2}" y="28" width="${2*12+4}" height="34" rx="3" fill="none" stroke="${C.ink}" stroke-width="2.4"/>`+txt(130,76,'3',{fs:10})+txt(178,76,'5.5–6.5',{fs:10,c:C.ok})+txt(226,76,'11',{fs:10})+txt(178,22,L.phGood,{fs:9.5,fw:600,c:C.ok});
+  b+=`<rect x="158" y="28" width="16" height="34" rx="3" fill="none" stroke="${C.ink}" stroke-width="2.4"/>`+txt(130,76,'3',{fs:10})+txt(166,76,'5.5–6.5',{fs:10,c:C.ok})+txt(226,76,'11',{fs:10})+txt(166,22,L.phGood,{fs:9.5,fw:600,c:C.ok});
   b+=`<g transform="translate(270 6)"><rect x="12" y="4" width="12" height="62" rx="6" fill="#fffdf8" stroke="${C.ink}" stroke-width="2"/><circle cx="18" cy="72" r="10" fill="${C.warn}" stroke="${C.ink}" stroke-width="2"/><rect x="15.5" y="26" width="5" height="44" fill="${C.warn}"/><path d="M28 14 H40 M28 26 H36 M28 38 H40 M28 50 H36" stroke="${C.ink}" stroke-width="1.4"/></g>`+txt(318,22,L.hot,{a:'start',fs:9.5,c:C.warn});
   b+=txt(56,106,L.water3[0])+txt(178,106,L.water3[1])+txt(290,106,L.water3[2]);
   return fig('0 0 352 112',b); },
@@ -284,14 +285,14 @@ function sciFigure(i){ try{ return SCI[i]?SCI[i]():''; }catch(e){ return ''; } }
 
 /* ---------- view banners (textless) ---------- */
 function heroLib(){
-  const codes=[['EC','emu'],['SC','sus'],['WG','gran'],['SL','sol'],['CS','cap'],['OD','od'],['EW','emu2']];
+  const codes=[['EC','solv'],['SC','sus'],['WG','gran'],['SL','sol'],['CS','cap'],['OD','od'],['EW','emu2']];
   let b=`<rect x="0" y="76" width="360" height="8" rx="2" fill="#b98a5a"/><rect x="0" y="84" width="360" height="4" fill="#8b6b4a"/>`;
   codes.forEach(([c,k],i)=>{ const x=14+i*49, h=[60,52,46,58,50,56,54][i], y=76-h;
     if(k==='gran'){ b+=`<path d="M${x} ${y+6} H${x+36} L${x+33} 76 H${x+3}Z" fill="#ebe8e0" stroke="${C.part}" stroke-width="1.6"/><path d="M${x} ${y+6} H${x+36}" stroke="${C.part}" stroke-width="3"/>`+P.gran(x+12,y+40,5,rng(c))+P.gran(x+24,y+46,5,rng(c+1))+txt(x+18,y+24,c,{fs:10,fw:800,c:C.ink}); return; }
-    const fill={emu:C.milk,sus:'#dcdcd4',sol:'#cfe7ee',cap:C.waterBg,od:C.oilBg,emu2:C.milk}[k];
+    const fill={solv:C.solvent,emu:C.milk,sus:'#dcdcd4',sol:'#cfe7ee',cap:C.waterBg,od:C.oilBg,emu2:C.milk}[k];
     b+=`<rect x="${x+11}" y="${y-8}" width="14" height="9" rx="2" fill="${C.water}"/><rect x="${x}" y="${y}" width="36" height="${h}" rx="7" fill="#fffdf8" stroke="${C.line}" stroke-width="2"/><rect x="${x+3}" y="${y+18}" width="30" height="${h-21}" rx="5" fill="${fill}"/>`;
-    const R=rng(c); const inner=k==='emu'||k==='emu2'?(i=>P.oil(x+8+R()*20,y+24+R()*(h-30),2.4)):k==='sus'?(()=>P.part(x+8+R()*20,y+24+R()*(h-30),2.4,R)):k==='cap'?(()=>P.cap(x+9+R()*18,y+26+R()*(h-34),3.6)):k==='od'?(()=>P.part(x+8+R()*20,y+24+R()*(h-30),2.4,R)):(()=>P.dis(x+8+R()*20,y+24+R()*(h-30)));
-    for(let n=0;n<(k==='cap'?3:6);n++) b+=inner();
+    const R=rng(c); const inner=k==='emu'||k==='emu2'?(i=>P.oil(x+8+R()*20,y+24+R()*(h-30),2.4)):k==='sus'?(()=>P.part(x+8+R()*20,y+24+R()*(h-30),2.4,R)):k==='cap'?(()=>P.cap(x+9+R()*18,y+26+R()*(h-34),3.6)):k==='od'?(()=>P.part(x+8+R()*20,y+24+R()*(h-30),2.4,R)):k==='solv'?(()=>P.disA(x+8+R()*20,y+24+R()*(h-30))):(()=>P.dis(x+8+R()*20,y+24+R()*(h-30)));
+    for(let n=0;n<(k==='cap'?3:k==='solv'?14:6);n++) b+=inner();
     b+=`<rect x="${x+4}" y="${y+4}" width="28" height="12" rx="2" fill="#fff"/>`+txt(x+18,y+14,c,{fs:10,fw:800,c:C.water});
   });
   return b;
@@ -336,7 +337,7 @@ function grpIcon(g){ const c=GRP_ICON[g]; return c?microThumb(c,26):''; }
 /* ---------- card header icons: packaging + contents badge ---------- */
 const PACK={EC:'bottle',EW:'bottle',ME:'bottle',SC:'bottle',SE:'bottle',OD:'bottle',CS:'bottle',ZC:'bottle',ZW:'bottle',ZE:'bottle',EO:'bottle',DC:'bottle',SL:'bottle',
   ES:'seedbottle',OL:'can',OF:'can',UL:'can',WP:'sachet',SP:'sachet',EP:'sachet',DP:'sachet',WG:'tub',SG:'tub',EG:'tub',GR:'sack'};
-const FILL={EC:C.solvent,EW:C.milk,ME:'#f3ead2',SC:'#dcdcd4',SE:'#e4dccb',OD:C.oilBg,CS:C.waterBg,ZC:'#dde3e1',ZW:'#e6ecea',ZE:'#e2e3dc',EO:C.oilBg,DC:'#f4ecd8',SL:'#cfe7ee',ES:'#e9b3c6',OL:C.oilBg,OF:'#efd59a',UL:'#f3d88c',
+const FILL={EC:C.solvent,EW:C.milk,ME:'#eef4f0',SC:'#dcdcd4',SE:'#e4dccb',OD:C.oilBg,CS:C.waterBg,ZC:'#dde3e1',ZW:'#e6ecea',ZE:'#e2e3dc',EO:C.oilBg,DC:'#f4ecd8',SL:'#cfe7ee',ES:'#e9b3c6',OL:C.oilBg,OF:'#efd59a',UL:'#f3d88c',
   WP:'#e2ddd0',SP:'#e6eef0',EP:'#eae4d2',DP:'#e2ddd0',WG:C.gran,SG:'#cfe0e4',EG:'#ecdcb2',GR:'#c9b48f'};
 function packSVG(kind,fill,code){
   const lbl=`<rect x="11" y="27" width="20" height="9" rx="1.5" fill="#fff" opacity=".9"/><path d="M14 31.5 H28" stroke="${C.water}" stroke-width="1.6"/>`;
