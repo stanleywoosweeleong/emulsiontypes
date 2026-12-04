@@ -441,7 +441,7 @@ ms:{search:'Cari kod atau nama, cth. EW, ampaian',kDrone:'Dron',droneL:['elak','
   v:{discard:'Buang',shake:'Goncang dan guna',jar:'Ujian botol, kemudian guna',ok:'Boleh guna'},
   r:{cake:'Ketulan keras dan zarah kasar menyumbat muncung dan kurang berkesan.',gel:'Pemekat telah gagal; ia tak akan cair dengan air.',damp:'Serbuk atau butiran lembap tidak lagi sebar; ia disembur sebagai ketulan.',colour:'Tukar warna atau bau bermakna bahan aktif telah terurai.',oil:'Goncang kuat. Jika lapisan minyak kekal, emulsi pecah: buang.',sed:'Mendapan lembut ialah pemendapan normal. Goncang sebelum guna.',old:'Jenis cecair yang disimpan panas atau lama mungkin telah rosak. Ujian botol satu liter dahulu; guna hanya jika sebar dengan bersih.',fine:'Tiada yang luar biasa. Guna seperti biasa.'}},
  calc2:{ww:'% w/w',den:'Ketumpatan g/ml (isi jika label ada)'},
- clear:'Kosongkan',share:'Kongsi ke WhatsApp',shareTitle:'Urutan campuran tangki',shareWarn:'Perhatian',shareSteps:'Urutan',chemlog:'Untuk kira ml atau g setangki',cost:'Lemah pada: ',expiry:'Tarikh luput label',expiryOpts:['Belum luput','Sudah luput','Tak boleh dibaca'],rExpired:'Sudah melepasi tarikh luput label. Walaupun tiada yang luar biasa, ujian botol satu liter dahulu dan guna hanya jika sebar dengan bersih.',appTitle:'FormuLab',navLib:'Jenis',navPick:'Pilih',navMix:'Urutan campur',navSci:'Prinsip',
+ clear:'Kosongkan',share:'Kongsi ke WhatsApp',shareTitle:'Urutan campuran tangki',shareWarn:'Perhatian',shareSteps:'Urutan',chemlog:'Untuk kira ml atau g setangki',cost:'Lemah pada: ',expiry:'Tarikh luput label',expiryOpts:['Belum luput','Sudah luput','Tak boleh dibaca'],rExpired:'Sudah melepasi tarikh luput label. Walaupun tiada yang luar biasa, ujian botol satu liter dahulu dan guna hanya jika sebar dengan bersih.',appTitle:'FormuLab',navLib:'Jenis',navPick:'Pilih',navMix:'Campur',navSci:'Prinsip',
  libLead:'Jenis formulasi racun perosak yang biasa: cara simpan, cara cair dalam tangki, kelebihan dan kelemahan. Tekan untuk buka.',
  fAll:'Semua',fLiq:'Cecair',fSol:'Pepejal',fSpray:'Tangki air',fEmu:'Emulsi',fCap:'Kapsul',
  kState:'Bahan aktif',kDilute:'Dalam tangki',kLoad:'Kandungan biasa',kAgit:'Kacauan',kPro:'Kelebihan',kCon:'Kelemahan',kStore:'Simpanan',kSafe:'Keselamatan',kEx:'Contoh bahan aktif',kUse:'Sesuai untuk',
@@ -768,7 +768,7 @@ function jar(type,size){
 const JAR3 = {zh:['溶液','乳液','悬浮液'],en:['Solution','Emulsion','Suspension'],ms:['Larutan','Emulsi','Ampaian']};
 
 /* ---------- text size ---------- */
-const APP_VER='v79';
+const APP_VER='v80';
 const SPRAYER_ORDER=[3,0,1,2];
 const SIZES=[18,20,22]; const SIZE_LABEL=['Aa','Aa+','Aa++'];
 function applySize(){ const i=+(localStorage.getItem('fx_size')||0); document.documentElement.style.fontSize=SIZES[i]+'px'; document.documentElement.classList.toggle('xl',i===2); document.documentElement.classList.toggle('lg',i>=1); const b=document.getElementById('sizeBtn'); if(b) b.textContent=SIZE_LABEL[i]; }
